@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAHB Cloud Academy · Plateforme Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4faf6;--bg2:#ffffff;--bg3:#eaf5ee;--card:#ffffff;--card2:#f4faf6;
+  --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);
+  --text:#0d1f15;--text2:#4a6358;--text3:#8aaa97;
+  --uahb:#1a8a4a;--uahb2:#146e3a;--uahb3:#22c065;--uahb-light:#e6f5ec;
+  --blue:#2563eb;--green:#16a34a;--red:#dc2626;
+  --amber:#d97706;--purple:#7c3aed;--teal:#0d9488;
+  --pink:#db2777;--orange:#ea580c;--cyan:#0891b2;--lime:#65a30d;
+  --indigo:#4f46e5;
+  --shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 6px rgba(0,0,0,0.06),0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:0 10px 20px rgba(0,0,0,0.07),0 4px 6px rgba(0,0,0,0.04);
+  --fh:'Plus Jakarta Sans',sans-serif;
+  --fb:'Plus Jakarta Sans',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --r:14px;--rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);min-height:100vh;font-size:14.5px;line-height:1.6}
+.hide{display:none!important}
+
+/* ─── LOGIN ─── */
+#page-login{min-height:100vh;display:flex;background:var(--bg)}
+
+.login-left{
+  flex:1;
+  background:linear-gradient(150deg,#0a2918 0%,#0f3d22 35%,#0d2d3a 100%);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:3rem;position:relative;overflow:hidden;
+}
+.login-left::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,138,74,0.25) 0%,transparent 70%);
+}
+.login-left::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,192,101,0.12) 0%,transparent 70%);
+}
+.ll-deco{
+  position:absolute;top:50%;right:2.5rem;transform:translateY(-50%);
+  opacity:0.04;font-size:280px;font-weight:800;color:#fff;
+  font-family:var(--fh);pointer-events:none;letter-spacing:-10px;line-height:1;
+}
+.ll-logo{display:flex;align-items:center;gap:12px;margin-bottom:2.5rem;position:relative;z-index:1}
+.ll-logo-mark{
+  width:52px;height:52px;border-radius:13px;
+  background:linear-gradient(135deg,#1a8a4a,#22c065);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:17px;font-weight:800;color:#fff;letter-spacing:-0.5px;
+  box-shadow:0 4px 14px rgba(26,138,74,0.45);
+}
+.ll-logo-right{display:flex;flex-direction:column}
+.ll-logo-text{font-family:var(--fh);font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.3px}
+.ll-logo-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px}
+.ll-tagline{
+  font-family:var(--fh);font-size:30px;font-weight:800;
+  color:#fff;line-height:1.25;margin-bottom:1rem;
+  position:relative;z-index:1;letter-spacing:-0.5px;
+}
+.ll-tagline em{font-style:normal;color:var(--uahb3)}
+.ll-desc{
+  font-size:13.5px;color:rgba(255,255,255,0.5);
+  max-width:340px;position:relative;z-index:1;line-height:1.75;
+  margin-bottom:2rem;
+}
+.ll-levels{display:flex;gap:8px;margin-bottom:1.5rem;position:relative;z-index:1}
+.ll-level{
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;
+  display:flex;align-items:center;gap:5px;
+}
+.ll-level-bachelor{background:rgba(26,138,74,0.25);border:1px solid rgba(26,138,74,0.4);color:#6ee8a0}
+.ll-level-master{background:rgba(34,192,101,0.15);border:1px solid rgba(34,192,101,0.35);color:#86efac}
+.ll-topics{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.ll-topic{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;padding:4px 10px;font-size:11px;
+  color:rgba(255,255,255,0.55);font-weight:500;
+}
+
+.login-right{width:460px;display:flex;align-items:center;justify-content:center;padding:3rem 2.5rem;background:#fff}
+.login-box{width:100%;max-width:380px}
+.lr-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--uahb-light);color:var(--uahb);
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  padding:5px 12px;border-radius:20px;margin-bottom:1.25rem;
+  border:1px solid rgba(26,138,74,0.2);
+}
+.lr-title{font-family:var(--fh);font-size:26px;font-weight:800;color:var(--text);margin-bottom:.3rem;letter-spacing:-0.5px}
+.lr-sub{font-size:13px;color:var(--text2);margin-bottom:2rem;line-height:1.6}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:11.5px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;display:block}
+.form-input{
+  width:100%;background:#fff;border:1.5px solid var(--border2);
+  border-radius:var(--rs);color:var(--text);padding:11px 14px;
+  font-family:var(--fb);font-size:14px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  box-shadow:var(--shadow);
+}
+.form-input:focus{border-color:var(--uahb);box-shadow:0 0 0 3px rgba(26,138,74,0.1)}
+.form-input::placeholder{color:var(--text3)}
+.btn-login{
+  width:100%;padding:13px;border-radius:var(--rs);
+  background:linear-gradient(135deg,#1a8a4a,#22c065);
+  color:#fff;border:none;font-family:var(--fh);
+  font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .15s;margin-top:.5rem;letter-spacing:.2px;
+  box-shadow:0 4px 16px rgba(26,138,74,0.35);
+}
+.btn-login:hover{background:linear-gradient(135deg,#146e3a,#1a8a4a);transform:translateY(-1px);box-shadow:0 6px 22px rgba(26,138,74,0.4)}
+.login-err{
+  color:var(--red);font-size:12.5px;margin-top:.75rem;display:none;
+  background:#fff5f5;border:1px solid #fecaca;border-radius:var(--rs);padding:8px 12px;
+}
+.login-hint{
+  margin-top:1.25rem;font-size:11.5px;color:var(--text3);
+  background:var(--bg3);border-radius:var(--rs);padding:10px 12px;
+  border:1px solid rgba(26,138,74,0.12);
+}
+.login-hint b{color:var(--text2)}
+
+/* ─── APP SHELL ─── */
+#app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;min-width:245px;background:#fff;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;height:100vh;top:0;left:0;z-index:100;
+  overflow-y:auto;box-shadow:var(--shadow);
+}
+.sb-logo{padding:1.1rem 1.1rem .8rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sb-logo-mark{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,#1a8a4a,#22c065);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:12px;font-weight:800;color:#fff;
+}
+.sb-logo-text{font-family:var(--fh);font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-0.3px}
+.sb-logo-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.sb-user{padding:.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.sb-avatar{
+  width:33px;height:33px;border-radius:50%;
+  background:linear-gradient(135deg,#1a8a4a,#22c065);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:11px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.sb-uname{font-size:12.5px;font-weight:600;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-role{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.sb-role.admin{background:var(--uahb-light);color:var(--uahb)}
+.sb-role.bachelor{background:#eff6ff;color:var(--blue)}
+.sb-role.master{background:#f5f3ff;color:var(--purple)}
+.nav-sec{padding:.75rem .75rem .25rem}
+.nav-lbl{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--text3);text-transform:uppercase;padding:0 .5rem .4rem}
+.nav-item{
+  display:flex;align-items:center;gap:9px;padding:8px 11px;
+  border-radius:var(--rs);cursor:pointer;color:var(--text2);
+  font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px;
+}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--uahb-light);color:var(--uahb);font-weight:700}
+.nav-icon{font-size:15px;min-width:18px;text-align:center}
+.sb-bottom{margin-top:auto;padding:.75rem;border-top:1px solid var(--border)}
+.btn-logout{
+  width:100%;padding:8px;border-radius:var(--rs);background:#fff;
+  border:1.5px solid var(--border2);color:var(--text2);
+  font-family:var(--fb);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;
+}
+.btn-logout:hover{border-color:#fca5a5;color:var(--red);background:#fff5f5}
+
+.main{margin-left:245px;flex:1}
+.topbar{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:.875rem 1.75rem;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow);
+}
+.topbar-title{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.xp-badge{
+  background:var(--bg3);border:1.5px solid rgba(26,138,74,0.2);
+  padding:4px 11px;border-radius:20px;font-size:12px;font-weight:500;color:var(--text2);
+}
+.xp-badge span{color:var(--uahb);font-weight:700}
+
+/* ─── SCREENS ─── */
+.screen{display:none;padding:1.75rem;animation:fadeUp .2s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── COMPONENTS ─── */
+.card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;box-shadow:var(--shadow)}
+.card-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1rem}
+.sec-title{font-family:var(--fh);font-size:22px;font-weight:800;margin-bottom:.3rem;letter-spacing:-.3px}
+.sec-sub{font-size:13px;color:var(--text2);margin-bottom:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.25rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+
+.stat-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:var(--r);padding:1.1rem 1.25rem;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:var(--c,var(--uahb));border-radius:4px 0 0 4px;
+}
+.stat-ico{font-size:20px;margin-bottom:6px}
+.stat-val{font-family:var(--fh);font-size:26px;font-weight:800;color:var(--text);letter-spacing:-.5px}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:2px;font-weight:500}
+
+.btn{padding:9px 18px;border-radius:var(--rs);font-family:var(--fb);font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,#1a8a4a,#22c065);color:#fff;border:none;box-shadow:0 2px 8px rgba(26,138,74,0.25)}
+.btn-primary:hover{background:linear-gradient(135deg,#146e3a,#1a8a4a);transform:translateY(-1px)}
+.btn-secondary{background:#fff;border-color:var(--border2);color:var(--text);box-shadow:var(--shadow)}
+.btn-secondary:hover{background:var(--bg3);border-color:var(--text3)}
+.btn-danger{background:#fff5f5;border-color:#fca5a5;color:var(--red)}
+.btn-danger:hover{background:#fee2e2}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-success{background:#f0fdf4;border-color:#86efac;color:var(--green)}
+
+/* Level badges */
+.niveau-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.niveau-bachelor{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.niveau-master{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);font-weight:700;padding:9px 12px;border-bottom:1.5px solid var(--border);text-align:left;background:var(--bg3)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f9fdf9}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.pill-green{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.pill-red{background:#fff5f5;color:#dc2626;border:1px solid #fecaca}
+.pill-amber{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.pill-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.pill-gray{background:var(--bg3);color:var(--text2);border:1px solid var(--border2)}
+.pill-purple{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+.pill-uahb{background:var(--uahb-light);color:var(--uahb);border:1px solid rgba(26,138,74,0.25)}
+
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.prog-name{font-size:12px;font-weight:600;color:var(--text);min-width:95px}
+.prog-bg{flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.prog-fill{height:7px;border-radius:4px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.prog-pct{font-size:12px;color:var(--text2);font-weight:600;min-width:36px;text-align:right}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:2rem;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-title{font-family:var(--fh);font-size:18px;font-weight:800;margin-bottom:1.25rem;color:var(--text)}
+.modal-footer{display:flex;gap:8px;margin-top:1.5rem;justify-content:flex-end}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+/* Search */
+.search-bar{background:#fff;border:1.5px solid var(--border2);border-radius:var(--rs);color:var(--text);padding:9px 14px;font-family:var(--fb);font-size:13px;outline:none;width:260px;box-shadow:var(--shadow)}
+.search-bar:focus{border-color:var(--uahb);box-shadow:0 0 0 3px rgba(26,138,74,0.08)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+
+/* ─── QUIZ CONFIG ─── */
+.quiz-config-card{
+  max-width:780px;margin:0 auto;
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:16px;padding:2rem;box-shadow:var(--shadow-md);
+}
+.qcfg-title{font-family:var(--fh);font-size:22px;font-weight:800;margin-bottom:.4rem;letter-spacing:-.3px}
+.qcfg-sub{font-size:13px;color:var(--text2);margin-bottom:1.75rem}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:1.5rem}
+.topic-card{
+  padding:9px 11px;border-radius:var(--rs);border:1.5px solid var(--border);
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:7px;background:#fff;
+}
+.topic-card:hover{border-color:var(--uahb);box-shadow:0 0 0 3px rgba(26,138,74,0.08)}
+.topic-card.sel{border-color:currentColor}
+.topic-ico{font-size:15px}
+.topic-name{font-size:12px;font-weight:600;color:var(--text)}
+.cfg-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.cfg-lbl{font-size:11px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.cfg-sel{
+  width:100%;background:#fff;border:1.5px solid var(--border2);
+  border-radius:var(--rs);color:var(--text);padding:9px 12px;
+  font-family:var(--fb);font-size:13px;outline:none;cursor:pointer;box-shadow:var(--shadow);
+}
+.cfg-sel:focus{border-color:var(--uahb)}
+.btn-launch{
+  width:100%;padding:14px;border-radius:var(--rs);
+  background:linear-gradient(135deg,#1a8a4a,#22c065);
+  color:#fff;border:none;font-family:var(--fh);
+  font-size:15px;font-weight:800;cursor:pointer;
+  transition:all .15s;
+  box-shadow:0 4px 18px rgba(26,138,74,0.3);letter-spacing:.3px;
+}
+.btn-launch:hover{background:linear-gradient(135deg,#146e3a,#1a8a4a);transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,138,74,0.4)}
+
+/* Active Quiz */
+.quiz-hdr{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:.875rem 1.25rem;display:flex;align-items:center;gap:14px;
+  max-width:860px;margin:0 auto 1.25rem;box-shadow:var(--shadow);
+}
+.qh-counter{font-size:12px;color:var(--text2);font-weight:600;min-width:70px}
+.qh-prog{flex:1;height:5px;background:var(--bg3);border-radius:3px}
+.qh-fill{height:5px;background:var(--uahb);border-radius:3px;transition:width .3s}
+.qh-timer{
+  font-family:var(--fm);font-size:13px;font-weight:500;
+  background:var(--bg3);border:1.5px solid var(--border2);
+  padding:4px 11px;border-radius:var(--rs);white-space:nowrap;color:var(--text);
+}
+.qh-timer.warn{color:var(--red);background:#fff5f5;border-color:#fca5a5}
+.qh-score{font-size:12px;color:var(--text3);font-weight:600;min-width:55px;text-align:right}
+.q-wrap{max-width:860px;margin:0 auto}
+.q-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:16px;padding:1.75rem;margin-bottom:1rem;box-shadow:var(--shadow);
+}
+.q-topic-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  padding:3px 10px;border-radius:20px;margin-bottom:.875rem;
+}
+.q-lvl{display:inline-block;font-size:10px;padding:2px 7px;border-radius:8px;margin-left:6px;font-weight:700;vertical-align:middle}
+.lvl-easy{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.lvl-med{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.lvl-hard{background:#fff5f5;color:#dc2626;border:1px solid #fecaca}
+.q-text{font-size:16px;font-weight:600;color:var(--text);line-height:1.65;margin-bottom:1.1rem}
+.q-code{
+  font-family:var(--fm);font-size:12.5px;
+  background:#0f172a;border:1px solid #1e3a5f;
+  border-radius:var(--rs);padding:14px 16px;
+  margin-bottom:1.1rem;color:#94a3b8;
+  white-space:pre;overflow-x:auto;line-height:1.7;
+}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:var(--rs);padding:12px 14px;cursor:pointer;transition:all .15s;
+}
+.opt:hover:not(.locked){border-color:var(--uahb);background:var(--uahb-light);box-shadow:0 0 0 3px rgba(26,138,74,0.07)}
+.opt-l{
+  width:26px;height:26px;min-width:26px;border-radius:50%;
+  border:1.5px solid var(--border2);display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:700;
+  color:var(--text2);background:#fff;transition:all .15s;
+}
+.opt-t{font-size:14px;color:var(--text);padding-top:3px;line-height:1.5}
+.opt.sel{border-color:var(--uahb);background:var(--uahb-light)}
+.opt.sel .opt-l{background:var(--uahb);border-color:var(--uahb);color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .opt-l{background:#16a34a;border-color:#16a34a;color:#fff}
+.opt.ko{border-color:#dc2626;background:#fff5f5}
+.opt.ko .opt-l{background:#dc2626;border-color:#dc2626;color:#fff}
+.opt.locked{cursor:default}
+.expl{display:none;margin-top:.875rem;padding:13px 15px;border-radius:var(--rs);font-size:13px;line-height:1.6}
+.expl.show{display:block}
+.expl.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.expl.ko{background:#fff5f5;border:1px solid #fecaca;color:#991b1b}
+.quiz-nav{max-width:860px;margin:0 auto;display:flex;gap:10px}
+
+/* Results */
+.res-hero{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:16px;padding:2rem;text-align:center;
+  margin-bottom:1.25rem;max-width:760px;
+  margin-left:auto;margin-right:auto;box-shadow:var(--shadow-md);
+}
+.res-grade{font-family:var(--fh);font-size:72px;font-weight:800;line-height:1;margin-bottom:.2rem;letter-spacing:-2px}
+.res-mention{font-size:16px;font-weight:700;margin-bottom:.4rem}
+.res-detail{font-size:13px;color:var(--text2)}
+.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1.25rem}
+.rs-box{background:var(--bg3);border-radius:var(--rs);padding:.875rem;text-align:center;border:1px solid var(--border)}
+.rs-val{font-family:var(--fh);font-size:22px;font-weight:800;letter-spacing:-.3px}
+.rs-lbl{font-size:11px;color:var(--text3);margin-top:2px;font-weight:500}
+
+.empty{text-align:center;padding:3rem;color:var(--text3)}
+.empty-ico{font-size:36px;margin-bottom:.75rem}
+.empty-txt{font-size:13px;line-height:1.6}
+
+@media(max-width:1024px){.login-left{display:none}.login-right{width:100%}}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.grid-4{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr}.cfg-row{grid-template-columns:1fr}}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:#c4dece;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="page-login">
+  <div class="login-left">
+    <div class="ll-deco">UAHB</div>
+    <div class="ll-logo">
+      <div class="ll-logo-mark">UA</div>
+      <div class="ll-logo-right">
+        <div class="ll-logo-text">UAHB Cloud Academy</div>
+        <div class="ll-logo-sub">Université Hamadou Ampathé Ba · Plateforme Quiz</div>
+      </div>
+    </div>
+    <div class="ll-tagline">Formez-vous au <em>Cloud &amp; DevOps</em><br>à l'université.</div>
+    <div class="ll-desc">
+      Plateforme officielle de révision et d'évaluation Cloud & DevOps pour les étudiants de l'Université Hamadou Ampathé Ba.
+      Quiz adaptatifs par niveau, suivi de progression et tableau de bord enseignant.
+    </div>
+    <div class="ll-levels">
+      <div class="ll-level ll-level-bachelor">🎓 Bachelor (L1–L3)</div>
+      <div class="ll-level ll-level-master">🏅 Master (M1–M2)</div>
+    </div>
+    <div class="ll-topics">
+      <span class="ll-topic">☁️ Cloud Public/Privé</span>
+      <span class="ll-topic">🔐 IAM &amp; Sécurité</span>
+      <span class="ll-topic">💻 EC2 &amp; Compute</span>
+      <span class="ll-topic">🌐 VPC &amp; Réseau</span>
+      <span class="ll-topic">⚖️ ELB &amp; Auto Scaling</span>
+      <span class="ll-topic">🗃️ RDS &amp; Stockage</span>
+      <span class="ll-topic">🐳 Docker &amp; Podman</span>
+      <span class="ll-topic">🦊 GitLab CI/CD</span>
+      <span class="ll-topic">🏗️ Terraform &amp; IaC</span>
+      <span class="ll-topic">λ Lambda &amp; SNS</span>
+      <span class="ll-topic">🛡️ Trivy &amp; Sécurité</span>
+      <span class="ll-topic">📦 Vagrant</span>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <div class="lr-badge">🌿 UAHB · Cloud Academy</div>
+      <div class="lr-title">Connexion</div>
+      <div class="lr-sub">Entrez vos identifiants pour accéder à la plateforme de révision.</div>
+      <div class="form-group">
+        <label class="form-label">Identifiant</label>
+        <input id="l-user" class="form-input" type="text" placeholder="prenom.nom ou admin" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mot de passe</label>
+        <input id="l-pass" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Se connecter →</button>
+      <div id="login-err" class="login-err">⚠️ Identifiant ou mot de passe incorrect.</div>
+      <div class="login-hint">Compte admin par défaut : <b>admin</b> / <b>uahb2024</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app" class="hide">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-mark">UA</div>
+      <div>
+        <div class="sb-logo-text">UAHB Cloud</div>
+        <div class="sb-logo-sub">Academy · Hamadou Ampathé Ba</div>
+      </div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sb-av">?</div>
+      <div style="flex:1;overflow:hidden">
+        <div class="sb-uname" id="sb-name">—</div>
+        <div style="font-size:10px;color:var(--text3)" id="sb-class">—</div>
+      </div>
+      <div class="sb-role" id="sb-role-badge">—</div>
+    </div>
+    <div class="nav-sec">
+      <div class="nav-lbl">Étudiant</div>
+      <div class="nav-item active" onclick="goTo('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span>Tableau de bord</div>
+      <div class="nav-item" onclick="goTo('quiz')" id="nav-quiz"><span class="nav-icon">🎯</span>Passer un quiz</div>
+      <div class="nav-item" onclick="goTo('history')" id="nav-history"><span class="nav-icon">📋</span>Mes résultats</div>
+    </div>
+    <div class="nav-sec" id="nav-admin-sec" style="display:none">
+      <div class="nav-lbl">Administration</div>
+      <div class="nav-item" onclick="goTo('admin-users')" id="nav-admin-users"><span class="nav-icon">👥</span>Étudiants</div>
+      <div class="nav-item" onclick="goTo('admin-perf')" id="nav-admin-perf"><span class="nav-icon">📈</span>Performances</div>
+      <div class="nav-item" onclick="goTo('admin-sessions')" id="nav-admin-sessions"><span class="nav-icon">🗃️</span>Toutes sessions</div>
+    </div>
+    <div class="sb-bottom">
+      <button class="btn-logout" onclick="doLogout()">↩ Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Tableau de bord</div>
+      <div class="topbar-right">
+        <div class="xp-badge">Niv. <span id="hdr-lvl">1</span></div>
+        <div class="xp-badge"><span id="hdr-xp">0</span> XP</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="sec-title" id="dash-title">Bonjour 👋</div>
+      <div class="sec-sub" id="dash-sub">Bienvenue sur UAHB Cloud Academy.</div>
+      <div class="grid-4" id="dash-stats"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">Progression par thème</div><div id="dash-topics"></div></div>
+        <div class="card"><div class="card-title">Sessions récentes</div><div id="dash-recent"></div></div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="screen-quiz" class="screen">
+      <div id="qz-setup">
+        <div class="quiz-config-card">
+          <div class="qcfg-title">Configurer votre quiz</div>
+          <div class="qcfg-sub">Sélectionnez les thèmes, votre niveau et les paramètres de session</div>
+          <div class="card-title" style="margin-bottom:.6rem">Thèmes <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(cliquez pour sélectionner / désélectionner)</span></div>
+          <div class="topic-grid" id="topic-chips"></div>
+          <div class="cfg-row">
+            <div>
+              <div class="cfg-lbl">Nb de questions</div>
+              <select class="cfg-sel" id="cfg-n">
+                <option value="10">10 questions (~15 min)</option>
+                <option value="20" selected>20 questions (~30 min)</option>
+                <option value="30">30 questions (~1h)</option>
+                <option value="40">40 questions (2h exam)</option>
+              </select>
+            </div>
+            <div>
+              <div class="cfg-lbl">Durée</div>
+              <select class="cfg-sel" id="cfg-t">
+                <option value="900">15 minutes</option>
+                <option value="1800">30 minutes</option>
+                <option value="3600">1 heure</option>
+                <option value="7200" selected>2 heures</option>
+                <option value="0">Sans limite</option>
+              </select>
+            </div>
+            <div>
+              <div class="cfg-lbl">Mode</div>
+              <select class="cfg-sel" id="cfg-m">
+                <option value="train" selected>Entraînement (correction immédiate)</option>
+                <option value="exam">Examen (correction à la fin)</option>
+              </select>
+            </div>
+          </div>
+          <div class="cfg-row" style="margin-bottom:1.5rem">
+            <div>
+              <div class="cfg-lbl">Niveau</div>
+              <select class="cfg-sel" id="cfg-lvl">
+                <option value="all" selected>Tous niveaux</option>
+                <option value="easy">Bachelor — Fondamentaux</option>
+                <option value="medium">Bachelor/Master — Intermédiaire</option>
+                <option value="hard">Master — Avancé</option>
+              </select>
+            </div>
+            <div>
+              <div class="cfg-lbl">Ordre</div>
+              <select class="cfg-sel" id="cfg-ord">
+                <option value="random" selected>Aléatoire</option>
+                <option value="topic">Par thème</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <div id="qz-count-info" style="font-size:13px;color:var(--text2);padding-bottom:9px;font-weight:500">— questions disponibles</div>
+            </div>
+          </div>
+          <button class="btn-launch" onclick="launchQuiz()">🚀 Démarrer le quiz</button>
+        </div>
+      </div>
+      <div id="qz-active" style="display:none">
+        <div class="quiz-hdr">
+          <span class="qh-counter" id="qh-ctr">1/20</span>
+          <div class="qh-prog"><div class="qh-fill" id="qh-fill" style="width:5%"></div></div>
+          <div class="qh-timer" id="qh-timer">—</div>
+          <span class="qh-score" id="qh-score">0 pts</span>
+        </div>
+        <div class="q-wrap">
+          <div id="q-render"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-secondary" id="btn-prev" onclick="qNav(-1)">← Précédent</button>
+            <button class="btn btn-primary" id="btn-next" onclick="qNav(1)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="screen-history" class="screen">
+      <div class="sec-title">Mes résultats</div>
+      <div class="sec-sub">Historique complet de vos sessions de quiz</div>
+      <div class="card"><div id="hist-tbl"></div></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screen-result" class="screen">
+      <div class="res-hero">
+        <div style="display:inline-block;background:var(--uahb-light);color:var(--uahb);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:1rem;letter-spacing:.5px;border:1px solid rgba(26,138,74,0.2)">UAHB CLOUD ACADEMY · RÉSULTATS</div>
+        <div class="res-grade" id="rg"></div>
+        <div class="res-mention" id="rm"></div>
+        <div class="res-detail" id="rd"></div>
+        <div class="res-stats">
+          <div class="rs-box"><div class="rs-val" id="rs-c" style="color:var(--green)">0</div><div class="rs-lbl">Correctes</div></div>
+          <div class="rs-box"><div class="rs-val" id="rs-w" style="color:var(--red)">0</div><div class="rs-lbl">Incorrectes</div></div>
+          <div class="rs-box"><div class="rs-val" id="rs-t">—</div><div class="rs-lbl">Temps</div></div>
+          <div class="rs-box"><div class="rs-val" id="rs-xp" style="color:var(--uahb)">+0</div><div class="rs-lbl">XP gagnés</div></div>
+        </div>
+      </div>
+      <div class="card" style="max-width:760px;margin:0 auto 1.25rem"><div class="card-title">Performance par thème</div><div id="res-topics"></div></div>
+      <div style="max-width:760px;margin:0 auto;display:flex;gap:10px">
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Nouveau quiz</button>
+        <button class="btn btn-secondary" onclick="goTo('dashboard')">📊 Tableau de bord</button>
+      </div>
+    </div>
+
+    <!-- ADMIN: USERS -->
+    <div id="screen-admin-users" class="screen">
+      <div class="sec-title">Gestion des étudiants</div>
+      <div class="sec-sub">Inscrire et gérer les comptes Bachelor &amp; Master</div>
+      <div class="toolbar">
+        <input id="user-search" class="search-bar" type="text" placeholder="🔍 Rechercher un étudiant..." oninput="renderUsersTable()">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="cfg-sel" id="filter-niveau" onchange="renderUsersTable()" style="width:160px">
+            <option value="">Tous niveaux</option>
+            <option value="bachelor">Bachelor</option>
+            <option value="master">Master</option>
+          </select>
+          <select class="cfg-sel" id="filter-promo" onchange="renderUsersTable()" style="width:175px">
+            <option value="">Toutes promos</option>
+          </select>
+          <button class="btn btn-primary" onclick="openUserModal()">+ Ajouter étudiant</button>
+        </div>
+      </div>
+      <div class="card"><div id="users-tbl"></div></div>
+    </div>
+
+    <!-- ADMIN: PERF -->
+    <div id="screen-admin-perf" class="screen">
+      <div class="sec-title">Performances globales</div>
+      <div class="sec-sub">Vue d'ensemble des résultats Bachelor &amp; Master</div>
+      <div class="grid-4" id="adm-stats"></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">🏆 Classement général</div><div id="ranking-list"></div></div>
+        <div class="card"><div class="card-title">📊 Réussite par thème</div><div id="topic-success"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title">🎓 Bachelor — Résultats</div><div id="bachelor-stats"></div></div>
+        <div class="card"><div class="card-title">🏅 Master — Résultats</div><div id="master-stats"></div></div>
+      </div>
+      <div class="card"><div class="card-title">Détail par étudiant</div><div id="student-stats-tbl"></div></div>
+    </div>
+
+    <!-- ADMIN: SESSIONS -->
+    <div id="screen-admin-sessions" class="screen">
+      <div class="sec-title">Toutes les sessions</div>
+      <div class="sec-sub">Historique complet de toutes les sessions</div>
+      <div class="toolbar">
+        <input id="sess-search" class="search-bar" type="text" placeholder="🔍 Rechercher un étudiant..." oninput="renderAllSessions()">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select class="cfg-sel" id="sess-filter-niveau" onchange="renderAllSessions()" style="width:140px">
+            <option value="">Tous niveaux</option>
+            <option value="bachelor">Bachelor</option>
+            <option value="master">Master</option>
+          </select>
+          <select class="cfg-sel" id="sess-filter-status" onchange="renderAllSessions()" style="width:150px">
+            <option value="">Tous statuts</option>
+            <option value="pass">✓ Réussi (≥10)</option>
+            <option value="fail">✗ Échoué (&lt;10)</option>
+          </select>
+          <select class="cfg-sel" id="sess-filter-topic" onchange="renderAllSessions()" style="width:160px">
+            <option value="">Tous thèmes</option>
+          </select>
+        </div>
+      </div>
+      <div class="card"><div id="all-sessions-tbl"></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL: user -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-title" id="modal-user-title">Nouvel étudiant</div>
+    <input type="hidden" id="mu-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Prénom</label><input id="mu-firstname" class="form-input" type="text" placeholder="Amadou"></div>
+      <div class="form-group"><label class="form-label">Nom</label><input id="mu-lastname" class="form-input" type="text" placeholder="Diallo"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Identifiant de connexion</label><input id="mu-login" class="form-input" type="text" placeholder="amadou.diallo"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Mot de passe</label><input id="mu-pass" class="form-input" type="text" placeholder="vide = garder l'actuel"></div>
+      <div class="form-group"><label class="form-label">Niveau</label>
+        <select class="form-input cfg-sel" id="mu-niveau">
+          <option value="bachelor">Bachelor</option>
+          <option value="master">Master</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Classe / Promotion</label><input id="mu-class" class="form-input" type="text" placeholder="L3 Info 2024-25 ou M1 Cloud"></div>
+      <div class="form-group"><label class="form-label">Rôle</label>
+        <select class="form-input cfg-sel" id="mu-role">
+          <option value="student">Étudiant</option>
+          <option value="admin">Admin / Enseignant</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-user')">Annuler</button>
+      <button class="btn btn-primary" onclick="saveUser()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: detail -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-title" id="md-title">Détail étudiant</div>
+    <div id="md-content"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-detail')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  TOPICS
+// ══════════════════════════════════════════
+const TOPICS={
+  cloud_public: {label:'Cloud Public',   ico:'☁️', color:'#0891b2'},
+  cloud_prive:  {label:'Cloud Privé',    ico:'🔒', color:'#4f46e5'},
+  cloud_hybride:{label:'Cloud Hybride',  ico:'🔀', color:'#7c3aed'},
+  iaas:         {label:'IaaS',           ico:'🖥️', color:'#0ea5e9'},
+  paas:         {label:'PaaS',           ico:'⚙️', color:'#0d9488'},
+  saas:         {label:'SaaS',           ico:'📦', color:'#16a34a'},
+  iam:          {label:'IAM',            ico:'🔐', color:'#7c3aed'},
+  ec2:          {label:'EC2',            ico:'💻', color:'#d97706'},
+  s3:           {label:'S3',             ico:'🗄️', color:'#65a30d'},
+  vpc:          {label:'VPC',            ico:'🌐', color:'#2563eb'},
+  elb:          {label:'ELB',            ico:'⚖️', color:'#ea580c'},
+  autoscaling:  {label:'Auto Scaling',   ico:'📈', color:'#db2777'},
+  rds:          {label:'RDS',            ico:'🗃️', color:'#dc2626'},
+  lambda:       {label:'Lambda',         ico:'λ',  color:'#c026d3'},
+  sns:          {label:'SNS',            ico:'🔔', color:'#e11d48'},
+  docker:       {label:'Docker',         ico:'🐳', color:'#0284c7'},
+  trivy:        {label:'Trivy',          ico:'🛡️', color:'#15803d'},
+  vagrant:      {label:'Vagrant',        ico:'📦', color:'#9333ea'},
+  podman:       {label:'Podman',         ico:'🦭', color:'#3b82f6'},
+  gitlab_ci:    {label:'GitLab CI/CD',   ico:'🦊', color:'#ea580c'},
+  terraform:    {label:'Terraform',      ico:'🏗️', color:'#6366f1'},
+};
+
+// ══════════════════════════════════════════
+//  QUESTIONS (Bachelor = easy/medium, Master = medium/hard)
+// ══════════════════════════════════════════
+const QB=[
+// Cloud Public
+{t:'cloud_public',lvl:'easy',q:'Quel est le principal avantage financier du cloud public par rapport à une infrastructure on-premise ?',o:['Coût d\'achat de serveurs réduit','Transformation du CAPEX (investissement) en OPEX (charges) : paiement à l\'usage sans infrastructure à acheter','Pas de frais de bande passante','Maintenance matérielle gratuite'],a:1,e:'Le cloud public élimine les investissements initiaux lourds (serveurs, réseau, salle machine). Vous payez uniquement les ressources consommées (OPEX), ce qui améliore la trésorerie et la flexibilité.'},
+{t:'cloud_public',lvl:'medium',q:'Qu\'est-ce que la "haute disponibilité" (High Availability) dans le cloud public AWS ?',o:['100% de temps de disponibilité garanti','Capacité d\'un système à rester opérationnel malgré des pannes, grâce au déploiement multi-AZ et multi-région','Vitesse de connexion réseau maximale','Sauvegarde automatique des données toutes les heures'],a:1,e:'La HA consiste à éliminer les points de défaillance uniques (SPOF). Sur AWS, cela signifie déployer les ressources dans plusieurs Availability Zones (AZ), utiliser des load balancers et activer le failover automatique.'},
+{t:'cloud_public',lvl:'hard',q:'Qu\'est-ce que le modèle de responsabilité partagée AWS et comment s\'applique-t-il à une instance EC2 ?',o:['AWS gère tout, le client n\'a aucune responsabilité','AWS gère la sécurité "du cloud" (hyperviseur, réseau physique, datacenter) ; le client gère la sécurité "dans le cloud" (OS, patchs, IAM, données, configuration réseau)','Le client gère uniquement les données','Responsabilité partagée à 50/50 selon un contrat'],a:1,e:'Sur EC2 : AWS sécurise l\'hyperviseur Nitro, l\'infrastructure physique. Le client est responsable de : patcher l\'OS, configurer les Security Groups, gérer les rôles IAM, chiffrer les données EBS, mettre à jour les applications.'},
+
+// Cloud Privé
+{t:'cloud_prive',lvl:'easy',q:'Pourquoi une université comme UAHB pourrait-elle choisir un cloud privé pour certaines données ?',o:['Pour économiser de l\'argent','Pour garder le contrôle total sur les données sensibles (dossiers étudiants, résultats académiques) et respecter les réglementations de protection des données','Le cloud public ne supporte pas les bases de données','Le cloud privé est plus rapide'],a:1,e:'Les institutions académiques traitent des données personnelles sensibles (dossiers étudiants, résultats, données financières). Un cloud privé garantit le contrôle souverain des données, la conformité RGPD et la personnalisation de la sécurité.'},
+{t:'cloud_prive',lvl:'medium',q:'Qu\'est-ce qu\'OpenStack et quel rôle joue-t-il dans un cloud privé ?',o:['Un système d\'exploitation Linux','Une suite logicielle open-source permettant de construire et gérer un cloud privé (IaaS) avec des composants pour le compute, le réseau et le stockage','Un outil de conteneurisation','Un service cloud commercial d\'Amazon'],a:1,e:'OpenStack est la plateforme IaaS open-source de référence. Ses composants clés : Nova (compute/VMs), Neutron (réseau), Cinder (stockage bloc), Swift (stockage objet), Keystone (identité). Utilisé par de grandes universités et entreprises pour leurs clouds privés.'},
+{t:'cloud_prive',lvl:'hard',q:'Quelle est la différence entre un cloud privé "on-premise" et un cloud privé "hébergé" (hosted) ?',o:['Aucune différence technique','On-premise : l\'infrastructure est dans les locaux de l\'organisation avec contrôle physique total ; hébergé : infrastructure dédiée mais dans un datacenter tiers — bon compromis entre contrôle et commodité','L\'hébergé est moins sécurisé','On-premise utilise toujours VMware'],a:1,e:'On-premise : contrôle physique maximal, coûts élevés, nécessite une équipe IT dédiée. Hébergé : matériel dédié mais l\'organisation ne gère pas le datacenter physique. Compromis populaire pour les universités qui manquent d\'infrastructure physique mais veulent conserver la maîtrise logique.'},
+
+// Cloud Hybride
+{t:'cloud_hybride',lvl:'easy',q:'Quel est un exemple concret d\'usage de cloud hybride dans une université ?',o:['Utiliser uniquement Gmail pour les emails','Héberger les dossiers étudiants on-premise (données sensibles) et utiliser AWS pour les plateformes e-learning accessibles à l\'international','Acheter des serveurs chaque année','Utiliser uniquement des applications SaaS'],a:1,e:'Scénario hybride universitaire typique : données sensibles (inscriptions, notes) restent on-premise. Plateformes e-learning, outils collaboratifs et serveurs de calcul pour la recherche utilisent le cloud public pour sa scalabilité et son accessibilité mondiale.'},
+{t:'cloud_hybride',lvl:'medium',q:'Qu\'est-ce que le "cloud bursting" et comment peut-il bénéficier à une université lors des inscriptions ?',o:['Une attaque sur le cloud','Extension automatique vers le cloud public lors des pics de charge (ex: période d\'inscriptions) tout en maintenant les workloads habituels on-premise','Migration définitive vers le cloud','Réplication des données entre deux clouds'],a:1,e:'Lors des inscriptions, le trafic vers les systèmes universitaires peut être 10 à 100 fois supérieur à la normale. Le cloud bursting permet d\'absorber ce pic en déployant automatiquement des ressources sur le cloud public, puis de les libérer, sans surdimensionner l\'infra permanente.'},
+{t:'cloud_hybride',lvl:'hard',q:'Quels défis techniques pose l\'interconnexion d\'un cloud privé universitaire avec AWS dans une architecture hybride ?',o:['Il n\'y a aucun défi technique','Cohérence des réseaux IP (VPN/Direct Connect), gestion unifiée des identités (LDAP/AD ↔ IAM), latence des données transférées, cohérence des politiques de sécurité et conformité réglementaire des données transfrontalières','Uniquement des problèmes de coût','Le cloud privé ne peut pas se connecter au cloud public'],a:1,e:'Les défis réels : 1) Réseau : VPN IPSec ou Direct Connect pour la connectivité sécurisée. 2) Identité : fédérer LDAP/Active Directory universitaire avec AWS IAM (SAML, OIDC). 3) Données : réplication, cohérence, localisation (RGPD). 4) Sécurité : politiques uniformes sur les deux environnements.'},
+
+// IaaS
+{t:'iaas',lvl:'easy',q:'Dans le modèle IaaS, lequel de ces éléments est géré par le fournisseur cloud ?',o:['Les applications métier','Le système d\'exploitation','La virtualisation, le réseau physique, le stockage et les serveurs physiques','Uniquement le réseau'],a:2,e:'IaaS : le fournisseur gère la couche physique et la virtualisation. Le client gère OS, middleware et applications. C\'est le modèle le plus flexible mais aussi le plus de responsabilités côté client.'},
+{t:'iaas',lvl:'medium',q:'Quelle est la différence entre scalabilité verticale et horizontale dans un contexte IaaS ?',o:['Il n\'y a aucune différence','Verticale (scale up) : augmenter les ressources d\'une instance (CPU, RAM) ; Horizontale (scale out) : ajouter plus d\'instances identiques — la horizontale est préférée car elle évite les SPOF','La verticale est toujours plus performante','L\'horizontale ne fonctionne que pour les bases de données'],a:1,e:'Scale up : passer d\'une t3.micro à une r5.4xlarge. Limité par la taille maximale des instances. Scale out : ajouter 10 instances t3.micro. Préféré car il élimine les points de défaillance uniques et permet une mise à l\'échelle quasi illimitée.'},
+{t:'iaas',lvl:'hard',q:'Qu\'est-ce que la technique "Infrastructure Immutable" et pourquoi est-elle une bonne pratique IaaS ?',o:['Infrastructure qui ne change jamais de taille','Principe où les serveurs ne sont jamais modifiés en production — on remplace l\'ancienne instance par une nouvelle image (AMI) à jour, garantissant cohérence et reproductibilité','Infrastructure sans système d\'exploitation','Infrastructure géogée uniquement par le fournisseur'],a:1,e:'Immutable Infrastructure : au lieu de patcher des serveurs en prod (drift de configuration), on bake une nouvelle AMI avec les changements et on remplace les instances (Blue/Green ou Rolling). Avantages : cohérence absolue, rollback facile, reproducibilité totale. Fondement du DevOps moderne.'},
+
+// PaaS
+{t:'paas',lvl:'easy',q:'Quel service AWS permet de déployer une application web sans gérer les serveurs EC2 sous-jacents ?',o:['Amazon S3','Amazon VPC','AWS Elastic Beanstalk','AWS CloudTrail'],a:2,e:'Elastic Beanstalk est un PaaS AWS : déposez votre code (ZIP ou Docker), AWS provisionne automatiquement EC2, le load balancer, l\'auto scaling et CloudWatch. Vous gérez uniquement le code et la configuration applicative.'},
+{t:'paas',lvl:'medium',q:'Pourquoi les étudiants en Bachelor préfèrent-ils souvent le PaaS pour leurs projets par rapport à l\'IaaS ?',o:['Le PaaS est gratuit pour les étudiants','Le PaaS abstrait la complexité de l\'administration système, permettant de se concentrer sur le code et la logique métier sans gérer les configurations serveur','Le PaaS est plus performant','L\'IaaS n\'est pas disponible pour les étudiants'],a:1,e:'En Bachelor, l\'objectif est d\'apprendre à développer des applications. Le PaaS élimine le temps passé à configurer des serveurs, installer des middlewares et gérer la disponibilité. Heroku, Elastic Beanstalk, Google App Engine permettent de déployer en quelques commandes.'},
+{t:'paas',lvl:'hard',q:'Qu\'est-ce que Kubernetes (K8s) et comment représente-t-il une forme de PaaS moderne pour les microservices ?',o:['Kubernetes est uniquement un outil de monitoring','Kubernetes est une plateforme d\'orchestration de conteneurs qui abstrait l\'infrastructure et gère automatiquement le déploiement, le scaling, le networking et la disponibilité des applications conteneurisées','Kubernetes remplace complètement les VMs','Kubernetes est un langage de programmation'],a:1,e:'Kubernetes est le PaaS cloud-natif de facto. Il abstrait les machines sous-jacentes et fournit une plateforme déclarative pour déployer des microservices. EKS (AWS), GKE (GCP), AKS (Azure) sont des versions managées. Les équipes décrivent l\'état désiré (YAML), K8s maintient cet état automatiquement.'},
+
+// SaaS
+{t:'saas',lvl:'easy',q:'Parmi ces outils utilisés à l\'université, lequel est un exemple de SaaS ?',o:['VirtualBox installé sur votre PC','Moodle ou Google Classroom accessible depuis un navigateur','Un serveur Apache sur une VM','Docker Desktop sur votre laptop'],a:1,e:'Moodle hébergé dans le cloud et Google Classroom sont des SaaS : applications complètes livrées via navigateur, sans installation locale. Le fournisseur gère l\'infrastructure, les mises à jour et la disponibilité.'},
+{t:'saas',lvl:'medium',q:'Quels sont les critères à évaluer avant d\'adopter un SaaS pour gérer les données étudiants à l\'UAHB ?',o:['Uniquement le prix','Localisation et souveraineté des données, conformité RGPD/lois locales, disponibilité SLA, capacité d\'export des données, sécurité (certifications ISO 27001), et conditions d\'accès en cas de résiliation','Uniquement la popularité du service','Uniquement la vitesse de connexion'],a:1,e:'Pour les données académiques sensibles, une évaluation rigoureuse s\'impose : Où sont stockées les données (pays/région) ? Le fournisseur est-il RGPD-compliant ? Peut-on récupérer les données si on résilie ? Quel est le SLA de disponibilité ? Quelles sont les certifications de sécurité ?'},
+{t:'saas',lvl:'hard',q:'Qu\'est-ce que l\'intégration via API dans le contexte SaaS et pourquoi est-elle critique pour une DSI universitaire ?',o:['Une fonctionnalité de sauvegarde SaaS','La capacité à connecter plusieurs SaaS entre eux ou au SI existant via des APIs REST/GraphQL, permettant d\'automatiser les flux de données (ex: inscription → création compte e-learning automatique)','Une méthode de paiement SaaS','Une technique de chiffrement des données'],a:1,e:'Une DSI universitaire utilise plusieurs SaaS (ERP scolarité, LMS e-learning, messagerie, vidéoconférence). Sans intégration API, les données sont silotées et les processus manuels. Avec les APIs : inscription déclenche automatiquement la création du compte Moodle, de la boîte mail et de l\'accès à la bibliothèque numérique.'},
+
+// IAM
+{t:'iam',lvl:'easy',q:'À quoi sert AWS IAM (Identity and Access Management) ?',o:['Gérer les instances EC2','Contrôler qui peut faire quoi dans AWS : créer des utilisateurs, groupes, rôles et politiques d\'accès','Stocker des données dans le cloud','Monitorer les performances des applications'],a:1,e:'IAM est le service de gestion des identités et des accès AWS. Il permet de créer des utilisateurs (étudiants, enseignants, services), de les regrouper en groupes, d\'attacher des politiques et de définir précisément qui peut accéder à quelles ressources AWS.'},
+{t:'iam',lvl:'medium',q:'Quelle est la bonne pratique IAM pour une application déployée sur EC2 qui doit accéder à S3 ?',o:['Stocker les clés AWS dans le code de l\'application','Créer un rôle IAM avec les permissions S3 nécessaires et l\'attacher à l\'instance EC2 via un Instance Profile — zéro credentials stockés','Mettre les clés AWS dans des variables d\'environnement','Donner les droits admin à l\'application'],a:1,e:'Ne jamais stocker des credentials dans le code ou les variables d\'environnement. Un rôle IAM attaché à l\'EC2 via Instance Profile permet à l\'application de récupérer des credentials temporaires automatiquement via IMDS. Rotation automatique, pas de secrets à gérer.'},
+{t:'iam',lvl:'hard',code:`{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject","s3:PutObject","s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::uahb-etudiants-data/*",
+      "Condition": {
+        "StringEquals": {"s3:prefix": "\${aws:username}/"}
+      }
+    }
+  ]
+}`,q:'Que permet cette politique IAM avancée ?',o:['Accès complet à tous les buckets S3','Permet à chaque utilisateur IAM de lire, écrire et supprimer uniquement les objets dans le préfixe correspondant à son nom d\'utilisateur dans le bucket — isolation par étudiant','Bloque tous les accès S3','Donne accès admin au bucket'],a:1,e:'Cette politique utilise la variable contextuelle \${aws:username} dans la condition. Chaque étudiant IAM ne peut accéder qu\'à son propre "dossier" dans le bucket. Technique d\'isolation élégante pour des environnements multi-utilisateurs avec un seul bucket partagé.'},
+
+// EC2
+{t:'ec2',lvl:'easy',q:'Qu\'est-ce qu\'une instance EC2 et comment diffère-t-elle d\'un serveur physique ?',o:['Une instance EC2 est un serveur physique loué','Une instance EC2 est une machine virtuelle hébergée sur l\'infrastructure AWS, provisionnée en quelques secondes, facturée à la seconde et sans investissement matériel','Une instance EC2 est un conteneur Docker','EC2 est uniquement pour les bases de données'],a:1,e:'EC2 (Elastic Compute Cloud) fournit des VMs à la demande. Avantages vs physique : démarrage en 60s vs semaines, facturation à la seconde, tailles variées (nano à 128 cores/2 TB RAM), pas de matériel à gérer, facilement réplicable.'},
+{t:'ec2',lvl:'medium',q:'Quelle est la différence entre un Security Group et une Network ACL sur EC2 ?',o:['Ils sont identiques','Security Group : stateful, au niveau de l\'instance (règles entrantes auto-retournées) ; Network ACL : stateless, au niveau du subnet (il faut définir explicitement les règles entrantes ET sortantes)','Security Group est au niveau du VPC','Network ACL ne supporte pas les règles Deny'],a:1,e:'SG stateful : si vous autorisez le trafic entrant sur le port 80, le retour est automatiquement autorisé. NACL stateless : vous devez autoriser explicitement le trafic de retour (ephemeral ports 1024-65535). Les deux fonctionnent en couches complémentaires.'},
+{t:'ec2',lvl:'hard',q:'Qu\'est-ce que le stockage d\'instances EC2 (Instance Store) et dans quel cas l\'utiliser ?',o:['Un stockage persistant comme EBS','Stockage physiquement attaché à l\'hôte hyperviseur, extrêmement performant (NVMe) mais éphémère (données perdues à l\'arrêt/crash) — idéal pour les caches, buffers temporaires et données de travail réplicables','Un service de backup EC2','Un type de bucket S3'],a:1,e:'Instance Store offre des IOPS et une bande passante supérieurs à EBS (jusqu\'à 7.5 million IOPS pour i4i). Usages légitimes : cache Redis/Memcached local, données temporaires de traitement Spark, buffer de fichiers de logs avant agrégation. Ne jamais l\'utiliser pour des données permanentes.'},
+{t:'ec2',lvl:'hard',code:`#!/bin/bash
+yum update -y
+amazon-linux-extras install docker -y
+service docker start
+usermod -a -G docker ec2-user
+systemctl enable docker
+docker run -d -p 80:80 --name web nginx:alpine`,q:'Ce script EC2 User Data réalise quelles actions au démarrage de l\'instance ?',o:['Crée un bucket S3','Met à jour le système, installe Docker, le démarre, ajoute ec2-user au groupe docker pour usage sans sudo, active Docker au boot et lance un conteneur Nginx sur le port 80','Configure IAM','Crée un VPC'],a:1,e:'User Data s\'exécute une seule fois au premier démarrage. Ce script bootstrap automatise l\'installation complète de Docker et le déploiement d\'un serveur web Nginx. L\'instance est immédiatement opérationnelle sans intervention manuelle.'},
+
+// S3
+{t:'s3',lvl:'easy',q:'Quelle est la différence entre un objet S3 et un fichier dans un système de fichiers traditionnel ?',o:['Il n\'y a aucune différence','S3 est un stockage d\'objets plat (pas de vrais dossiers, juste des clés avec préfixes) avec des métadonnées riches et une durabilité 99.999999999% ; les systèmes de fichiers ont une vraie hiérarchie et sont moins durables','S3 est plus lent qu\'un disque dur local','S3 ne supporte que les images'],a:1,e:'S3 est un Key-Value store d\'objets. "dossier/fichier.pdf" est une clé unique, pas un vrai répertoire. Avantages : durabilité 11 neufs, scalabilité illimitée, accès HTTP, versioning, lifecycle. Inconvénients : latence vs disque local, pas de modification partielle d\'objet.'},
+{t:'s3',lvl:'medium',q:'Comment organiser un bucket S3 pour stocker les projets de tous les étudiants UAHB de façon sécurisée ?',o:['Un seul dossier pour tous','Utiliser un préfixe par étudiant (promo/etudiant_id/projet/) avec des politiques IAM isolant l\'accès par préfixe, activer le versioning pour récupérer les versions précédentes et le logging pour l\'audit','Rendre le bucket public pour faciliter le partage','Créer un bucket par étudiant'],a:1,e:'Architecture recommandée : bucket unique "uahb-projets" avec préfixes "2024-25/L3-info/amadou.diallo/". Policy IAM avec condition sur le préfixe pour l\'isolation. Versioning activé (récupération en cas d\'écrasement accidentel). Lifecycle rules pour archiver en Glacier après la fin d\'année.'},
+{t:'s3',lvl:'hard',q:'Qu\'est-ce que la cohérence forte (strong consistency) de S3 et comment impacte-t-elle vos applications ?',o:['S3 n\'est pas cohérent','Depuis 2020, S3 offre une cohérence forte pour toutes les opérations (read-after-write, list-after-write) — un objet écrit est immédiatement lisible et visible dans les listings, simplifiant la gestion des états dans les applications distribuées','S3 a une cohérence éventuelle (eventual consistency)','La cohérence S3 dépend de la région'],a:1,e:'Avant 2020, S3 avait une cohérence éventuelle pour certaines opérations (lister un bucket après PUT pouvait ne pas montrer le nouvel objet immédiatement). Depuis Dec 2020, S3 est strongly consistent pour toutes les opérations sans coût supplémentaire. Simplifie les architectures data pipeline.'},
+
+// VPC
+{t:'vpc',lvl:'easy',q:'Pourquoi créer un VPC personnalisé plutôt que d\'utiliser le VPC par défaut AWS ?',o:['Le VPC par défaut est payant','Le VPC personnalisé permet de définir votre propre espace d\'adressage IP, d\'organiser les subnets publics/privés, de contrôler les flux réseau et de respecter les conventions de votre organisation','Le VPC par défaut n\'existe pas','Les instances dans le VPC par défaut sont gratuites'],a:1,e:'Le VPC par défaut met toutes les instances dans des subnets publics (accessibles depuis Internet). En production ou pour des données sensibles, vous voulez contrôler précisément : quels serveurs sont publics, quels sont privés, comment le trafic circule entre les couches.'},
+{t:'vpc',lvl:'medium',q:'Expliquez le rôle d\'un Internet Gateway (IGW) et d\'un NAT Gateway dans un VPC.',o:['Ils font la même chose','IGW permet aux ressources des subnets publics de communiquer avec Internet (bidirectionnel) ; NAT Gateway permet aux ressources des subnets privés d\'initier des connexions vers Internet (sortant uniquement) sans être joignables depuis l\'extérieur','IGW est pour IPv6 uniquement','NAT Gateway remplace IGW'],a:1,e:'IGW : connecte les subnets publics à Internet. Les instances ont des IPs publiques/EIPs. Trafic bidirectionnel. NAT GW : dans un subnet public, permet aux instances privées (sans IP publique) d\'accéder à Internet pour les mises à jour, sans être exposées. Trafic sortant uniquement.'},
+{t:'vpc',lvl:'hard',q:'Qu\'est-ce que le "VPC Endpoint" et pourquoi est-il préférable d\'accéder à S3 via un VPC Endpoint plutôt que via Internet ?',o:['Un endpoint pour les bases de données uniquement','Un VPC Endpoint (type Gateway pour S3/DynamoDB) route le trafic vers ces services via le réseau privé AWS sans passer par Internet — zéro coût de NAT Gateway, latence réduite, et le trafic ne quitte jamais l\'infrastructure AWS (sécurité améliorée)','Un DNS privé pour le VPC','Une passerelle VPN vers on-premise'],a:1,e:'Sans VPC Endpoint S3 : EC2 privée → NAT GW (coût par GB) → Internet → S3. Avec Gateway Endpoint : trafic reste sur le réseau AWS privé, gratuit, plus rapide. Pour S3 et DynamoDB, le Gateway Endpoint est la meilleure pratique. Pour d\'autres services AWS, utilisez Interface Endpoints (PrivateLink).'},
+
+// ELB
+{t:'elb',lvl:'easy',q:'Quel problème résout un Elastic Load Balancer (ELB) dans une architecture web ?',o:['Il accélère les bases de données','Il distribue le trafic entrant entre plusieurs instances EC2, évitant qu\'une seule instance soit surchargée et garantissant la disponibilité si une instance tombe en panne','Il chiffre toutes les données','Il crée automatiquement des backups'],a:1,e:'Sans ELB, si votre unique serveur tombe en panne, votre service est indisponible. Avec un ELB devant plusieurs instances, le trafic est distribué équitablement (Round Robin ou Least Outstanding Requests), et si une instance échoue au health check, l\'ELB cesse de lui envoyer du trafic.'},
+{t:'elb',lvl:'medium',q:'Dans le cadre d\'un projet UAHB de plateforme e-learning, quel type de load balancer choisiriez-vous pour gérer les requêtes HTTP/HTTPS des étudiants ?',o:['Network Load Balancer (NLB) pour la performance','Application Load Balancer (ALB) car il opère en Layer 7 (HTTP/HTTPS), permet le routage basé sur le chemin URL (/api → backend, /static → S3) et l\'intégration avec AWS WAF pour la sécurité','Gateway Load Balancer (GWLB)','Classic Load Balancer (CLB)'],a:1,e:'ALB pour e-learning : routage /api/* → instances backend (ECS/EC2), /static/* → CloudFront+S3 (assets statiques), /ws → WebSocket servers. Intégration WAF pour bloquer les attaques. Support des redirections HTTP→HTTPS. Idéal pour les architectures microservices ou monolithiques modernes.'},
+{t:'elb',lvl:'hard',q:'Comment configurer un déploiement Blue/Green avec un ALB pour une mise à jour sans interruption d\'une plateforme universitaire ?',o:['Impossible avec ALB','Créer deux Target Groups (Blue = version actuelle, Green = nouvelle version), déployer la nouvelle version sur Green, tester, puis basculer progressivement le trafic via la règle de poids de l\'ALB (100% Blue → 90/10 → 0/100 Green), garder Blue en standby pour rollback','Mettre la plateforme en maintenance','Utiliser uniquement Route 53'],a:1,e:'Blue/Green avec ALB : Listener Rule avec Weighted Target Groups. Phase 1: 100% Blue. Phase 2: 90% Blue / 10% Green (canary test). Phase 3 si OK: 0% Blue / 100% Green. Rollback instantané en remettant 100% Blue. Aucune interruption de service. Les étudiants ne voient rien.'},
+
+// Auto Scaling
+{t:'autoscaling',lvl:'easy',q:'Quel est le principal bénéfice d\'Auto Scaling pour une plateforme universitaire soumise à des pics lors des examens ?',o:['Réduction permanente des coûts de 50%','Ajustement automatique du nombre d\'instances en fonction de la charge : plus d\'instances lors des pics d\'examens, moins (et donc moins cher) en période creuse','Amélioration des performances des bases de données','Création automatique de backups'],a:1,e:'Exemple concret UAHB : période d\'examen = pic de connexions sur la plateforme e-learning. Auto Scaling déploie automatiquement des instances supplémentaires pour absorber la charge. Après les examens, réduction automatique. Vous payez plus quand vous en avez besoin, moins sinon.'},
+{t:'autoscaling',lvl:'medium',q:'Qu\'est-ce que le "cooldown period" dans AWS Auto Scaling et pourquoi est-il important ?',o:['La durée de sauvegarde d\'une instance','Délai minimum entre deux actions de scaling pour laisser aux nouvelles instances le temps de démarrer et d\'absorber le trafic avant de déclencher un nouveau scaling — évite le "flapping" (scaling excessif et oscillant)','La durée de vie maximale d\'une instance','Le temps de transfert des données EBS'],a:1,e:'Sans cooldown, Auto Scaling pourrait lancer 10 instances, voir que les métriques sont encore hautes (car les instances démarrent), lancer 10 autres, et se retrouver avec 50 instances alors que 15 suffisent. Le cooldown (300s par défaut) évite ce cycle d\'over-scaling coûteux.'},
+{t:'autoscaling',lvl:'hard',q:'Comment implémenter un Auto Scaling Group multi-AZ pour garantir la haute disponibilité d\'une application universitaire critique ?',o:['Mettre toutes les instances dans une seule AZ','Configurer l\'ASG avec des subnets dans au moins 2 AZ (ex: eu-west-3a et eu-west-3b), min=2 (1 par AZ), activer le rebalancing automatique et coupler avec un ALB qui distribue le trafic entre AZ — si une AZ tombe, l\'ASG lance automatiquement des instances dans l\'autre AZ','Utiliser une seule instance très puissante','Désactiver le health check'],a:1,e:'Architecture HA : ASG avec subnets eu-west-3a, eu-west-3b, eu-west-3c. Min=3 (1 par AZ). En cas de panne d\'une AZ, Auto Scaling détecte les instances unhealthy, lance des remplaçantes dans les AZ disponibles. L\'ALB cesse de router vers l\'AZ défaillante. Disponibilité maintenue automatiquement.'},
+
+// RDS
+{t:'rds',lvl:'easy',q:'Quelle est la différence entre Amazon RDS et l\'installation d\'une base de données MySQL sur une instance EC2 ?',o:['Aucune différence de prix','RDS est un service PaaS géré : AWS gère les sauvegardes automatiques, les patchs OS/moteur, la réplication Multi-AZ, les snapshots et le monitoring. Sur EC2, vous gérez tout manuellement','RDS supporte plus de requêtes simultanées','RDS est moins cher dans tous les cas'],a:1,e:'RDS élimine la charge opérationnelle : backups automatiques (35 jours de rétention), patchs planifiés, réplication Multi-AZ pour le failover, snapshots manuels illimités, métriques CloudWatch intégrées. Sur EC2-MySQL, vous devez tout faire manuellement — temps et risque élevés.'},
+{t:'rds',lvl:'medium',q:'Qu\'est-ce qu\'une RDS Read Replica et dans quel cas l\'utiliser pour une plateforme UAHB ?',o:['Une copie de sauvegarde uniquement','Une instance RDS en lecture seule synchronisée asynchroniquement depuis la primaire — à utiliser pour décharger les requêtes de lecture (rapports, statistiques, recherches) et améliorer les performances globales','Un remplaçant de Multi-AZ','Une instance pour les tests uniquement'],a:1,e:'Cas UAHB : la base de données primaire gère les inscriptions, notes (écriture). Les Read Replicas servent les dashboards statistiques, les recherches dans le catalogue de cours, les rapports de l\'administration. La primaire est déchargée des lectures lourdes, les performances d\'écriture s\'améliorent.'},
+{t:'rds',lvl:'hard',q:'Quelle est la différence entre RDS Multi-AZ et Aurora Global Database en termes de disponibilité et de récupération après sinistre ?',o:['Ils sont identiques','Multi-AZ : failover dans la même région (~60s), réplication synchrone sur 2 AZ, pour la HA régionale. Aurora Global Database : réplication asynchrone vers 5 régions secondaires (<1s lag) pour la récupération après sinistre (DR) cross-régional avec RPO ~1s et RTO ~1min','Aurora est moins disponible','Multi-AZ fonctionne sur plusieurs régions'],a:1,e:'Multi-AZ protège contre les pannes AZ (datacenter). Aurora Global protège contre les pannes régionales complètes. Pour une université : RDS Multi-AZ suffit pour la HA. Si les données sont critiques (résultats d\'examens nationaux), Aurora Global garantit la continuité même si toute une région AWS est défaillante.'},
+
+// Lambda
+{t:'lambda',lvl:'easy',q:'Qu\'est-ce que le "serverless" et pourquoi est-ce un paradigme important en cloud moderne ?',o:['Absence totale de serveurs dans l\'univers','Modèle où le développeur ne gère aucun serveur — AWS provisionne les ressources à la demande pour chaque exécution de fonction, avec facturation à la milliseconde et scaling automatique de 0 à millions d\'invocations','Les serveurs sont partagés avec d\'autres universités','Le serveur est géré par les étudiants'],a:1,e:'Serverless (Lambda, etc.) élimine la gestion des serveurs, l\'OS, la capacité. Avantages : pas de serveurs inutilisés (paiement réel à l\'usage), scaling instantané, haute disponibilité native. Idéal pour les APIs événementielles, le traitement de fichiers uploadés, les automatisations.'},
+{t:'lambda',lvl:'medium',q:'Comment utiliser Lambda pour automatiser le traitement des dossiers d\'inscription uploadés sur S3 à l\'UAHB ?',o:['Lambda ne peut pas accéder à S3','Configurer un trigger S3 sur le bucket de dépôt — chaque upload déclenche automatiquement la fonction Lambda qui valide le document (format, taille), extrait les métadonnées (OCR), envoie une notification SNS à l\'étudiant et insère l\'entrée en base de données','Lambda envoie directement un email','Lambda ne supporte pas les triggers'],a:1,e:'Architecture event-driven : étudiant uploade CV/diplôme → S3 PutObject → Lambda trigger → validation + extraction → RDS insert + SNS notification email. Zéro serveur à gérer, scalabilité automatique même si 500 étudiants uploadent simultanément lors des inscriptions.'},
+{t:'lambda',lvl:'hard',q:'Qu\'est-ce que le concept de "Lambda Power Tuning" et pourquoi est-il important pour optimiser les coûts ?',o:['Un outil pour augmenter la puissance maximale','Un outil AWS open-source qui teste automatiquement une fonction Lambda avec différentes configurations mémoire (128MB à 10GB) pour trouver le meilleur compromis coût/performance — plus de mémoire = plus de CPU = exécution plus rapide et parfois moins chère','Un service payant AWS','Un outil de monitoring Lambda'],a:1,e:'Lambda facture par (durée × mémoire). Allouer 1024 MB peut réduire la durée de 50% vs 512 MB, rendant le coût total inférieur malgré le double de mémoire. Lambda Power Tuning (Step Functions) teste 20+ configurations et génère un graphique coût/performance. Économies typiques : 20 à 70%.'},
+
+// SNS
+{t:'sns',lvl:'easy',q:'Comment utiliser SNS pour notifier les étudiants UAHB lors de la publication des résultats d\'examens ?',o:['SNS peut uniquement envoyer des SMS payants','Créer un topic SNS "resultats-examens", les étudiants s\'abonnent via email/SMS ; l\'application publie un message sur le topic → SNS envoie simultanément les notifications à tous les abonnés','SNS ne supporte pas les emails','SNS nécessite un serveur dédié'],a:1,e:'Workflow résultats : application publie sur le topic SNS → SNS fan-out vers : emails étudiants (abonnés email), SMS pour les abonnés mobiles, SQS queue pour déclencher la mise à jour du portail étudiant, Lambda pour générer les relevés PDF automatiquement.'},
+{t:'sns',lvl:'medium',q:'Qu\'est-ce que le pattern "fan-out" SNS+SQS et quand l\'utiliser dans une architecture universitaire ?',o:['Un pattern réseau pour le streaming','SNS publie un événement, distribue simultanément à plusieurs SQS queues abonnées, chaque service consomme sa queue indépendamment — utile quand un événement (inscription validée) doit déclencher plusieurs traitements (email, création badge, accès LMS, facturation)','SNS remplace SQS','Ce pattern n\'est utilisé qu\'en production'],a:1,e:'Inscription validée → SNS topic → SQS queue 1 (envoi email bienvenue) + SQS queue 2 (création compte Moodle) + SQS queue 3 (génération carte étudiant) + SQS queue 4 (facturation frais). Chaque service traite à son rythme. Si le service email tombe, les autres continuent.'},
+{t:'sns',lvl:'hard',q:'Comment implémenter une architecture de notification fiable avec SNS + SQS + Dead Letter Queue (DLQ) pour les communications critiques de l\'université ?',o:['La fiabilité n\'est pas possible avec SNS','SQS avec DLQ : si un message échoue N fois (ex: 3), il est déplacé automatiquement dans la Dead Letter Queue pour investigation. Couplé à CloudWatch Alarm sur la DLQ (> 0 message = alerte), cela garantit qu\'aucune notification critique (résultat examen, convocation disciplinaire) n\'est silencieusement perdue','DLQ supprime les messages échoués','SNS gère automatiquement les échecs'],a:1,e:'Architecture fiable : SNS → SQS (visibilityTimeout=30s, maxReceiveCount=3) → Lambda/EC2 traite le message. En cas d\'échec répété (serveur email down), le message va en DLQ. CloudWatch Alarm déclenche une alerte opérationnelle. L\'équipe IT investigate et peut rejouer les messages. Zéro perte silencieuse.'},
+
+// Docker
+{t:'docker',lvl:'easy',q:'Quelle commande Docker permet de démarrer un serveur web Nginx accessible sur le port 8080 de votre machine ?',o:['docker start nginx','docker run -d -p 8080:80 nginx','docker build -p 8080:80 nginx','docker create nginx:8080'],a:1,e:'"docker run -d -p 8080:80 nginx" : -d = détaché (background), -p 8080:80 = port hôte:port conteneur, nginx = image Docker Hub. Accessible sur http://localhost:8080. Sans -d, le terminal serait bloqué sur les logs.'},
+{t:'docker',lvl:'medium',code:`FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+USER 1001
+CMD ["python", "app.py"]`,q:'Pourquoi utilise-t-on FROM python:3.11-slim et USER 1001 dans ce Dockerfile d\'une application UAHB ?',o:['Pour économiser de l\'espace disque seulement','python:3.11-slim réduit la taille de l\'image (~50MB vs ~900MB pour python:3.11) en supprimant les outils inutiles ; USER 1001 exécute le processus en non-root pour limiter l\'impact d\'une compromission — bonnes pratiques de sécurité conteneurs','Pour améliorer les performances réseau','Pour activer le HTTPS automatiquement'],a:1,e:'Best practices Docker sécurité : 1) Image slim/alpine = surface d\'attaque réduite, build plus rapide, moins de CVEs. 2) USER non-root = si l\'application est compromise, l\'attaquant n\'a pas les droits root sur le conteneur (pas d\'escalade vers l\'hôte). Obligatoire pour les registres d\'entreprise.'},
+{t:'docker',lvl:'hard',q:'Qu\'est-ce que Docker BuildKit et quels avantages apporte-t-il pour le build d\'images dans un pipeline CI/CD UAHB ?',o:['BuildKit est un outil de déploiement','BuildKit est le moteur de build moderne Docker offrant : cache de layers intelligent (cache mount pour pip/npm), builds parallèles multi-stage, secrets sécurisés pendant le build (--secret, pas dans les layers), et builds croisés (cross-platform) — réduit les temps de CI de 50 à 80%','BuildKit remplace Docker Compose','BuildKit est uniquement pour Windows'],a:1,e:'BuildKit (DOCKER_BUILDKIT=1) révolutionne les builds : RUN --mount=type=cache,target=/root/.pip cache les téléchargements pip entre builds (pas de re-download si requirements.txt n\'a pas changé). RUN --mount=type=secret expose des secrets SANS les bake dans l\'image. Builds 3x plus rapides en CI typiquement.'},
+
+// Trivy
+{t:'trivy',lvl:'easy',q:'Pourquoi est-il important de scanner les images Docker avec Trivy avant de les déployer sur la plateforme UAHB ?',o:['Pour optimiser les performances','Pour détecter les vulnérabilités connues (CVE) dans les packages OS et dépendances applicatives, évitant de déployer des images contenant des failles de sécurité exploitables par des attaquants','Pour réduire la taille des images','Pour vérifier la syntaxe du Dockerfile'],a:1,e:'Les images Docker héritent de toutes les vulnérabilités de l\'OS de base et des dépendances. Une image nginx:1.22 peut contenir des dizaines de CVEs critiques. Trivy détecte ces failles AVANT le déploiement, appliquant le principe "shift left security" — corriger en dev coûte 10x moins qu\'en production.'},
+{t:'trivy',lvl:'medium',code:`trivy image --severity CRITICAL,HIGH \\
+  --exit-code 1 \\
+  --ignore-unfixed \\
+  --format sarif \\
+  -o trivy-results.sarif \\
+  uahb-app:latest`,q:'Que font les options --ignore-unfixed et --format sarif dans cette commande Trivy ?',o:['Elles ignorent tous les résultats','--ignore-unfixed ne rapporte que les CVEs pour lesquelles un fix existe (patch disponible), évitant les faux positifs non actionnables ; --format sarif génère un rapport standard intégrable dans GitHub/GitLab Security Dashboard pour visualisation centralisée','Elles accélèrent le scan','Elles scannent uniquement le réseau'],a:1,e:'--ignore-unfixed : si une CVE n\'a pas de correctif disponible, inutile d\'échouer le build — vous ne pouvez rien faire. Ne signaler que les vulnérabilités corrigeables. SARIF (Static Analysis Results Interchange Format) est le standard pour les outils de sécurité. GitLab l\'intègre nativement dans le Security Dashboard de chaque projet.'},
+{t:'trivy',lvl:'hard',q:'Comment intégrer Trivy dans une politique de sécurité "Zero Trust" pour les images déployées sur la plateforme UAHB ?',o:['Trivy ne peut pas être intégré dans une politique','Pipeline obligatoire : Trivy scan (CRITICAL/HIGH bloquant) → signature d\'image (Cosign/Notary) → admission controller K8s (Kyverno/OPA) refusant les images non signées ou avec CVEs → registry privé avec scan continu et alertes sur nouvelles CVEs affectant les images en production','Trivy est uniquement pour les audits annuels','Remplacer Trivy par un antivirus traditionnel'],a:1,e:'Zero Trust pour images : 1) Trivy bloque en CI les images vulnérables. 2) Cosign signe cryptographiquement les images validées. 3) L\'admission controller K8s vérifie la signature avant tout déploiement (aucune image non signée ne peut tourner). 4) Registry scanning continu avec alertes (nouvelles CVEs sur images déjà déployées). Chaîne de confiance bout en bout.'},
+
+// Vagrant
+{t:'vagrant',lvl:'easy',q:'Quel problème Vagrant résout-il dans le contexte d\'un cours de TP à l\'UAHB ?',o:['Il remplace Docker','Il garantit que tous les étudiants travaillent dans un environnement identique (même OS, versions, configuration réseau) quelle que soit leur machine personnelle, éliminant le "ça marche sur ma machine"','Il déploie directement sur AWS','Il remplace le système d\'exploitation'],a:1,e:'"Works on my machine" est le cauchemar des TPs. Avec Vagrant, un seul Vagrantfile dans le dépôt Git garantit que l\'étudiant sous Windows, macOS ou Linux obtient exactement la même VM Ubuntu avec les mêmes outils installés. Le professeur peut reproduire tout bug signalé.'},
+{t:'vagrant',lvl:'medium',code:`Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.hostname = "uahb-dev"
+  config.vm.network "private_network", ip: "192.168.56.20"
+  config.vm.synced_folder "./projet", "/home/vagrant/projet"
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 2048
+    vb.cpus   = 2
+    vb.name   = "UAHB-DevVM"
+  end
+  config.vm.provision "shell", path: "scripts/setup.sh"
+end`,q:'Que fait vm.synced_folder et quel avantage apporte-t-il aux étudiants UAHB ?',o:['Partage le dossier projet entre les VMs','Monte le dossier ./projet de l\'hôte dans /home/vagrant/projet dans la VM — l\'étudiant édite les fichiers avec son IDE favori sur sa machine (VS Code, PyCharm) et les modifications sont instantanément disponibles dans la VM pour l\'exécution','Crée un backup automatique du projet','Synchronise les fichiers avec GitHub'],a:1,e:'Synced folder = meilleur des deux mondes. L\'étudiant garde son IDE et ses outils sur l\'hôte (autocomplétion, plugins, dark theme). La VM exécute le code dans l\'environnement cible (Linux, versions spécifiques). Aucune configuration d\'IDE dans la VM, aucune copie manuelle de fichiers.'},
+{t:'vagrant',lvl:'hard',q:'Comment Vagrant peut-il être utilisé pour simuler une architecture 3-tier (web/app/db) pour un TP d\'architecture cloud à l\'UAHB ?',o:['Vagrant ne supporte qu\'une seule VM','Utiliser config.vm.define pour créer 3 VMs (web: 192.168.56.10, app: 192.168.56.11, db: 192.168.56.12) avec un réseau privé inter-VMs, et des provisioners shell/Ansible installant nginx, l\'application et PostgreSQL respectivement — simule une vraie architecture cloud sur laptop','Vagrant nécessite 3 Vagrantfiles différents','Les VMs Vagrant ne peuvent pas communiquer entre elles'],a:1,e:'Vagrant multi-machine simule une infrastructure réelle : VM web avec nginx (reverse proxy), VM app avec Python/Node.js, VM db avec PostgreSQL. Les étudiants apprennent les vrais défis d\'une architecture 3-tier : connexion inter-serveurs, pare-feux, DNS privé, déploiement sur plusieurs machines.'},
+
+// Podman
+{t:'podman',lvl:'easy',q:'Qu\'est-ce qui différencie Podman de Docker dans une utilisation en TP à l\'UAHB ?',o:['Podman est payant, Docker gratuit','Podman est daemonless et rootless : pas besoin de droits root pour lancer des conteneurs, pas de démon central à installer, compatible avec les images Docker/OCI — plus adapté aux environnements universitaires où les droits root sont restreints','Docker est plus récent','Podman ne supporte pas les Dockerfiles'],a:1,e:'En TP universitaire, les étudiants n\'ont souvent pas les droits root sur les machines de la salle. Podman rootless résout ce problème : chaque étudiant peut lancer ses conteneurs dans son espace utilisateur sans droits d\'administration. Compatible avec les mêmes images et commandes Docker.'},
+{t:'podman',lvl:'medium',q:'Comment utiliser "podman generate kube" dans le cadre d\'un TP de transition vers Kubernetes à l\'UAHB ?',o:['Cette commande n\'existe pas','Elle génère automatiquement des manifests Kubernetes YAML depuis les conteneurs ou pods Podman en cours d\'exécution — les étudiants prototypent avec des commandes simples Podman, puis exportent en YAML K8s pour déployer sur le cluster du labo','Elle installe Kubernetes automatiquement','Elle déploie directement sur EKS'],a:1,e:'Workflow pédagogique : étudiants créent un pod Podman localement avec podman run → podman generate kube > app.yaml → kubectl apply -f app.yaml sur le cluster K8s du labo. Les étudiants comprennent la relation entre conteneurs et Kubernetes sans apprendre K8s from scratch.'},
+{t:'podman',lvl:'hard',q:'Qu\'est-ce que Podman Compose et comment se compare-t-il à Docker Compose pour les projets multi-services UAHB ?',o:['Podman Compose est identique à Docker Compose','Podman Compose interprète les fichiers docker-compose.yml avec Podman comme backend (sans daemon) — compatible à 95% avec Docker Compose, mais crée des pods Podman plutôt que des réseaux Docker. Avantage : fonctionne en rootless, intégration systemd native via Podman Quadlet pour la production','Podman Compose est déprécié','Podman Compose nécessite des droits root'],a:1,e:'Pour les projets web 3-tier (web + backend + db) définis en docker-compose.yml, "podman compose up" fonctionne sans modification sur les machines de TP sans droits root. En production Linux (RHEL/Fedora), Podman Quadlet transforme le compose en service systemd natif avec démarrage automatique au boot.'},
+
+// GitLab CI
+{t:'gitlab_ci',lvl:'easy',q:'Qu\'est-ce qu\'un pipeline CI/CD GitLab et pourquoi en a-t-on besoin dans les projets étudiants UAHB ?',o:['Un outil de gestion de projet','Une suite automatisée de vérifications (tests, build, déploiement) déclenchées à chaque git push, garantissant que le code partagé est toujours fonctionnel et déployable — évite "ça marchait avant ton commit"','Un système de gestion des notes','Un outil de messagerie pour les équipes'],a:1,e:'CI/CD : à chaque commit, GitLab lance automatiquement les tests unitaires, vérifie la qualité du code (linting), construit l\'application, scanne les vulnérabilités (Trivy) et déploie en dev. Les équipes étudiantes détectent immédiatement les régressions et maintiennent un code toujours déployable.'},
+{t:'gitlab_ci',lvl:'medium',code:`.gitlab-ci.yml:
+stages: [test, build, deploy]
+
+unit-tests:
+  stage: test
+  image: python:3.11-slim
+  script:
+    - pip install -r requirements.txt
+    - pytest tests/ --junitxml=report.xml
+  artifacts:
+    reports:
+      junit: report.xml
+
+build-image:
+  stage: build
+  needs: [unit-tests]
+  script:
+    - docker build -t \$CI_REGISTRY_IMAGE:\$CI_COMMIT_SHORT_SHA .
+    - docker push \$CI_REGISTRY_IMAGE:\$CI_COMMIT_SHORT_SHA`,q:'Que fait la directive "needs" et "artifacts.reports.junit" dans ce pipeline UAHB ?',o:['needs interdit l\'exécution parallèle','needs: [unit-tests] crée une dépendance directe — build-image ne démarre que si unit-tests réussit et sans attendre les autres jobs du stage "test" ; artifacts.reports.junit publie les résultats des tests dans l\'interface GitLab avec visualisation des tests passés/échoués','artifacts.reports envoie un email','needs désactive le job en cas d\'échec'],a:1,e:'"needs" bypasse l\'ordre des stages : build démarre dès que unit-tests est vert, sans attendre d\'autres jobs parallèles. Gain de temps en CI. junit: report.xml intègre les résultats pytest directement dans GitLab UI (onglet Tests), avec historique des réussites/échecs par test. Indispensable pour les projets d\'équipe.'},
+{t:'gitlab_ci',lvl:'hard',q:'Comment structurer un pipeline GitLab CI/CD pour un projet UAHB complet (test → sécurité → build → staging → production) avec approbation manuelle ?',o:['Tout mettre dans un seul job','5 stages : test (pytest + linting), security (trivy + SAST), build (docker build + push), deploy-staging (déploiement auto + smoke tests), deploy-production (when: manual + environment:production) — l\'enseignant ou le tech lead approuve le déploiement en prod via un bouton dans l\'UI GitLab','GitLab CI ne supporte pas les approbations manuelles','Les stages doivent s\'exécuter séquentiellement uniquement'],a:1,e:'Pipeline professionnel : test/security en parallèle (needs:[]) → build → staging auto (branche main) → production avec "when: manual" (bouton d\'approbation dans GitLab). Environment "production" avec URL de l\'app permet le suivi des déploiements. Rollback : relancer le précédent pipeline réussi.'},
+
+// Terraform
+{t:'terraform',lvl:'easy',q:'Quelle est la différence entre "terraform plan" et "terraform apply" ?',o:['Ils font la même chose','plan : simule les changements et montre ce qui sera créé/modifié/détruit SANS toucher à l\'infrastructure réelle (dry-run). apply : exécute réellement les changements après confirmation — toujours faire un plan avant un apply en production','apply est plus rapide','plan crée l\'infrastructure, apply la détruit'],a:1,e:'Workflow Terraform sécurisé : terraform plan → réviser le plan (+ create, ~ update, - destroy) → si OK, terraform apply. En CI/CD : plan en MR/PR (les reviewers voient les changements infra proposés), apply déclenché manuellement ou automatiquement après merge sur main. Never apply sans plan.'},
+{t:'terraform',lvl:'medium',code:`variable "environment" {
+  type    = string
+  default = "dev"
+}
+
+resource "aws_instance" "uahb_server" {
+  ami           = "ami-0abcdef1234567890"
+  instance_type = var.environment == "prod" ? "t3.medium" : "t3.micro"
+  tags = {
+    Name        = "UAHB-\${var.environment}-Server"
+    Environment = var.environment
+    Project     = "UAHB-Cloud-Academy"
+  }
+}`,q:'Que démontre cette configuration Terraform pour les environnements UAHB ?',o:['Elle crée toujours une t3.medium','Elle utilise des variables et des expressions conditionnelles pour adapter l\'instance type selon l\'environnement (t3.micro en dev pour économiser, t3.medium en prod pour les performances), avec des tags d\'identification clairs','Elle crée plusieurs instances','Elle configure un VPC'],a:1,e:'Pattern DRY (Don\'t Repeat Yourself) Terraform : un seul code HCL gère dev et prod. Variable "environment" passée via -var="environment=prod" ou terraform.tfvars. Expression conditionnelle ? : pour le sizing. Tags standardisés pour la gouvernance cloud (identification des ressources UAHB dans la console AWS).'},
+{t:'terraform',lvl:'hard',q:'Comment organiser un projet Terraform multi-environnements (dev/staging/prod) pour l\'infrastructure UAHB avec des modules réutilisables ?',o:['Copier/coller le code HCL pour chaque environnement','Structure : modules/ (vpc/, ec2/, rds/ — code réutilisable), environments/ (dev/main.tf, staging/main.tf, prod/main.tf — instancient les modules avec des variables). Backend S3 différent par env avec DynamoDB lock. Les modules abstraient la complexité, les environnements configurent les paramètres (taille, réplication) — un seul endroit pour corriger un bug','Un seul main.tf pour tous les environnements','Terraform ne supporte pas les environnements multiples'],a:1,e:'Architecture Terraform pro : module "vpc" {source = "../../modules/vpc", cidr = "10.0.0.0/16"}. Le module VPC est identique en dev et prod, seuls les paramètres changent. Avantages : bug corrigé dans le module = corrigé pour tous les envs, cohérence garantie, onboarding facilité. DRY principle appliqué à l\'infrastructure.'},
+];
+
+// ══════════════════════════════════════════
+//  DB / AUTH
+// ══════════════════════════════════════════
+function loadDB(){
+  let db=JSON.parse(localStorage.getItem('uahb_cq_db')||'null');
+  if(!db){
+    db={
+      users:[{
+        id:'admin',login:'admin',password:'uahb2024',
+        firstname:'Admin',lastname:'UAHB',
+        classe:'Administration',niveau:'admin',
+        role:'admin',xp:0,created:Date.now(),active:true
+      }],
+      sessions:[]
+    };
+    saveDB(db);
+  }
+  return db;
+}
+function saveDB(db){localStorage.setItem('uahb_cq_db',JSON.stringify(db))}
+let DB=loadDB();
+let CU=null;
+
+function doLogin(){
+  const login=document.getElementById('l-user').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  const user=DB.users.find(u=>u.login===login&&u.password===pass&&u.active!==false);
+  if(!user){document.getElementById('login-err').style.display='block';return;}
+  document.getElementById('login-err').style.display='none';
+  CU=user;initApp();
+}
+['l-pass','l-user'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();}));
+
+function doLogout(){
+  CU=null;quizState=null;
+  document.getElementById('app').classList.add('hide');
+  document.getElementById('page-login').style.display='flex';
+  ['l-user','l-pass'].forEach(id=>document.getElementById(id).value='');
+}
+
+function initApp(){
+  document.getElementById('page-login').style.display='none';
+  document.getElementById('app').classList.remove('hide');
+  const ini=((CU.firstname||'?')[0]+(CU.lastname||'?')[0]).toUpperCase();
+  document.getElementById('sb-av').textContent=ini;
+  document.getElementById('sb-name').textContent=`${CU.firstname} ${CU.lastname}`;
+  document.getElementById('sb-class').textContent=CU.classe||'';
+  const roleEl=document.getElementById('sb-role-badge');
+  if(CU.role==='admin'){roleEl.textContent='Admin';roleEl.className='sb-role admin';}
+  else if(CU.niveau==='master'){roleEl.textContent='Master';roleEl.className='sb-role master';}
+  else{roleEl.textContent='Bachelor';roleEl.className='sb-role bachelor';}
+  document.getElementById('nav-admin-sec').style.display=CU.role==='admin'?'block':'none';
+  renderTopicChips();
+  goTo('dashboard');
+}
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+const PAGE_TITLES={
+  dashboard:'Tableau de bord',quiz:'Quiz',history:'Mes résultats',result:'Résultats',
+  'admin-users':'Gestion étudiants','admin-perf':'Performances globales','admin-sessions':'Toutes les sessions'
+};
+function goTo(page){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const sc=document.getElementById(`screen-${page}`);
+  if(sc)sc.classList.add('active');
+  document.getElementById('page-title').textContent=PAGE_TITLES[page]||page;
+  const nav=document.getElementById(`nav-${page}`);
+  if(nav)nav.classList.add('active');
+  if(page==='dashboard')renderDashboard();
+  if(page==='history')renderHistory();
+  if(page==='quiz'&&!quizState)renderQuizSetup();
+  if(page==='admin-users')renderUsersTable();
+  if(page==='admin-perf')renderAdminPerf();
+  if(page==='admin-sessions')renderAllSessions();
+  updateHdr();
+}
+function updateHdr(){
+  const myXP=(DB.users.find(u=>u.id===CU?.id)||CU||{xp:0}).xp||0;
+  document.getElementById('hdr-xp').textContent=myXP;
+  document.getElementById('hdr-lvl').textContent=Math.floor(myXP/500)+1;
+}
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+function mySessions(){return DB.sessions.filter(s=>s.userId===CU?.id)}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function fmtTime(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return h>0?`${h}h${String(m).padStart(2,'0')}m`:`${m}m${String(sc).padStart(2,'0')}s`;}
+function gradeColor(g){return g>=14?'var(--green)':g>=10?'var(--amber)':'var(--red)';}
+function gradePill(g){const c=g>=14?'pill-green':g>=10?'pill-amber':'pill-red';return`<span class="pill ${c}">${g}/20</span>`;}
+function mention(g){if(g>=16)return'🏆 Très Bien';if(g>=14)return'✨ Bien';if(g>=12)return'👍 Assez Bien';if(g>=10)return'✓ Passable';return'✗ Insuffisant';}
+function niveauPill(n){return n==='master'?'<span class="pill pill-purple">Master</span>':n==='admin'?'<span class="pill pill-uahb">Admin</span>':'<span class="pill pill-blue">Bachelor</span>';}
+function topicStats(sessions){
+  const tc={},tt={};
+  sessions.forEach(s=>(s.topicResults||[]).forEach(r=>{tc[r.t]=(tc[r.t]||0)+r.c;tt[r.t]=(tt[r.t]||0)+r.n;}));
+  const res={};Object.keys(tt).forEach(t=>res[t]=Math.round(tc[t]/tt[t]*100));
+  return res;
+}
+
+// ══════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════
+function renderDashboard(){
+  const ss=mySessions();
+  document.getElementById('dash-title').textContent=`Bonjour, ${CU.firstname} 👋`;
+  document.getElementById('dash-sub').textContent='Bienvenue sur UAHB Cloud Academy. Suivez votre progression.';
+  const grades=ss.map(s=>s.grade);
+  const avg=grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null;
+  const best=grades.length?Math.max(...grades):null;
+  const qTotal=ss.reduce((a,s)=>a+s.count,0);
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card" style="--c:var(--uahb)"><div class="stat-ico">🎯</div><div class="stat-val">${ss.length}</div><div class="stat-lbl">Quiz complétés</div></div>
+    <div class="stat-card" style="--c:var(--green)"><div class="stat-ico">📈</div><div class="stat-val">${avg!==null?avg+'/20':'—'}</div><div class="stat-lbl">Moyenne générale</div></div>
+    <div class="stat-card" style="--c:var(--purple)"><div class="stat-ico">⭐</div><div class="stat-val">${best!==null?best+'/20':'—'}</div><div class="stat-lbl">Meilleur score</div></div>
+    <div class="stat-card" style="--c:var(--amber)"><div class="stat-ico">❓</div><div class="stat-val">${qTotal}</div><div class="stat-lbl">Questions répondues</div></div>`;
+  const ts=topicStats(ss);
+  const tl=document.getElementById('dash-topics');
+  if(!Object.keys(ts).length)tl.innerHTML='<div class="empty"><div class="empty-ico">🌿</div><div class="empty-txt">Passez votre premier quiz<br>pour voir votre progression par thème.</div></div>';
+  else tl.innerHTML=Object.entries(TOPICS).filter(([k])=>ts[k]!==undefined).map(([k,v])=>`
+    <div class="prog-row"><div class="prog-name">${v.label}</div>
+    <div class="prog-bg"><div class="prog-fill" style="width:${ts[k]}%;background:${v.color}"></div></div>
+    <div class="prog-pct">${ts[k]}%</div></div>`).join('');
+  const recent=ss.slice(-6).reverse();
+  const rc=document.getElementById('dash-recent');
+  if(!recent.length)rc.innerHTML='<div class="empty"><div class="empty-ico">📋</div><div class="empty-txt">Aucune session pour l\'instant.<br>Lancez votre premier quiz !</div></div>';
+  else rc.innerHTML=recent.map(s=>{
+    const g=s.grade,gc=gradeColor(g);
+    return`<div style="display:flex;align-items:center;gap:10px;background:var(--bg3);border-radius:var(--rs);padding:9px 12px;margin-bottom:7px;border:1px solid var(--border)">
+      <div style="font-family:var(--fh);font-size:15px;font-weight:800;min-width:44px;color:${gc}">${g}/20</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:600">${s.mode==='exam'?'📝 Examen':'🏋️ Entraînement'} · ${s.count} questions</div>
+        <div style="font-size:11px;color:var(--text3)">${s.date} · ${s.duration}</div>
+      </div>${gradePill(g)}
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════
+const selTopics=new Set(Object.keys(TOPICS));
+
+function renderQuizSetup(){
+  document.getElementById('qz-setup').style.display='block';
+  document.getElementById('qz-active').style.display='none';
+}
+function renderTopicChips(){
+  document.getElementById('topic-chips').innerHTML=Object.entries(TOPICS).map(([k,v])=>`
+    <div class="topic-card sel" id="tc-${k}" onclick="toggleTopic('${k}')" style="color:${v.color}">
+      <span class="topic-ico">${v.ico}</span>
+      <span class="topic-name">${v.label}</span>
+    </div>`).join('');
+  selTopics.clear();Object.keys(TOPICS).forEach(k=>selTopics.add(k));
+  updateQCount();
+}
+function toggleTopic(k){
+  const el=document.getElementById(`tc-${k}`);
+  if(selTopics.has(k)){if(selTopics.size<=1)return;selTopics.delete(k);el.classList.remove('sel');}
+  else{selTopics.add(k);el.classList.add('sel');}
+  updateQCount();
+}
+function updateQCount(){
+  const n=parseInt(document.getElementById('cfg-n').value);
+  const lvl=document.getElementById('cfg-lvl').value;
+  let pool=QB.filter(q=>selTopics.has(q.t));
+  if(lvl!=='all')pool=pool.filter(q=>q.lvl===lvl);
+  document.getElementById('qz-count-info').textContent=`${Math.min(pool.length,n)} / ${pool.length} disponibles`;
+}
+['cfg-n','cfg-lvl'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',updateQCount);});
+
+let quizState=null;
+function launchQuiz(){
+  const n=parseInt(document.getElementById('cfg-n').value);
+  const t=parseInt(document.getElementById('cfg-t').value);
+  const mode=document.getElementById('cfg-m').value;
+  const lvl=document.getElementById('cfg-lvl').value;
+  let pool=QB.filter(q=>selTopics.has(q.t));
+  if(lvl!=='all')pool=pool.filter(q=>q.lvl===lvl);
+  if(document.getElementById('cfg-ord').value==='random')pool=shuffle(pool);
+  else pool=[...pool].sort((a,b)=>a.t.localeCompare(b.t));
+  pool=pool.slice(0,n);
+  if(!pool.length){alert('Aucune question disponible pour ces paramètres.');return;}
+  quizState={qs:pool,ans:new Array(pool.length).fill(null),cur:0,tl:t,tw:t,mode,ts:Date.now(),iv:null};
+  document.getElementById('qz-setup').style.display='none';
+  document.getElementById('qz-active').style.display='block';
+  if(t>0)quizState.iv=setInterval(tickTimer,1000);
+  renderQQuestion();
+}
+function tickTimer(){quizState.tw--;updateTimerDisp();if(quizState.tw<=0){clearInterval(quizState.iv);finishQuiz();}}
+function updateTimerDisp(){
+  const t=quizState.tw;
+  const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;
+  const str=h>0?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;
+  const el=document.getElementById('qh-timer');
+  el.textContent=`⏱ ${str}`;el.className='qh-timer'+(t>0&&t<300?' warn':'');
+}
+function renderQQuestion(){
+  const qz=quizState,q=qz.qs[qz.cur],n=qz.qs.length;
+  const letters=['A','B','C','D'];
+  document.getElementById('qh-ctr').textContent=`${qz.cur+1}/${n}`;
+  document.getElementById('qh-fill').style.width=`${((qz.cur+1)/n*100).toFixed(1)}%`;
+  const ok=qz.ans.filter((a,i)=>a!==null&&a===qz.qs[i].a).length;
+  const done=qz.ans.filter(a=>a!==null).length;
+  document.getElementById('qh-score').textContent=`${ok}/${done}`;
+  if(qz.tl>0)updateTimerDisp();else document.getElementById('qh-timer').textContent='∞';
+  const tm=TOPICS[q.t]||{color:'#888',label:q.t,ico:''};
+  const lvlMap={easy:{cls:'lvl-easy',lbl:'Bachelor · Fondamentaux'},medium:{cls:'lvl-med',lbl:'Intermédiaire'},hard:{cls:'lvl-hard',lbl:'Master · Avancé'}};
+  const lm=lvlMap[q.lvl]||{cls:'',lbl:q.lvl};
+  let html=`<div class="q-card">
+    <div><span class="q-topic-tag" style="background:${tm.color}15;color:${tm.color};border:1px solid ${tm.color}30">${tm.ico} ${tm.label}</span>
+    <span class="q-lvl ${lm.cls}">${lm.lbl}</span></div>`;
+  if(q.code)html+=`<div class="q-code">${q.code}</div>`;
+  html+=`<div class="q-text">Q${qz.cur+1}. ${q.q}</div><div class="opts">`;
+  const answered=qz.ans[qz.cur]!==null;
+  q.o.forEach((opt,i)=>{
+    let cls='opt';
+    if(answered&&qz.mode==='train'){cls+=' locked';if(i===q.a)cls+=' ok';else if(i===qz.ans[qz.cur]&&qz.ans[qz.cur]!==q.a)cls+=' ko';}
+    else if(qz.ans[qz.cur]===i)cls+=' sel';
+    html+=`<div class="${cls}" onclick="selectAns(${i})"><div class="opt-l">${letters[i]}</div><div class="opt-t">${opt}</div></div>`;
+  });
+  html+=`</div>`;
+  if(answered&&qz.mode==='train'){
+    const ok2=qz.ans[qz.cur]===q.a;
+    html+=`<div class="expl ${ok2?'ok':'ko'} show"><strong>${ok2?'✓ Bonne réponse !':'✗ Incorrect.'}</strong> ${q.e}</div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('q-render').innerHTML=html;
+  document.getElementById('btn-prev').disabled=qz.cur===0;
+  const bn=document.getElementById('btn-next');
+  if(qz.cur===n-1){bn.textContent='Terminer →';bn.onclick=finishQuiz;}
+  else{bn.textContent='Suivant →';bn.onclick=()=>qNav(1);}
+}
+function selectAns(i){
+  if(quizState.ans[quizState.cur]!==null&&quizState.mode==='train')return;
+  quizState.ans[quizState.cur]=i;renderQQuestion();
+}
+function qNav(d){quizState.cur=Math.max(0,Math.min(quizState.qs.length-1,quizState.cur+d));renderQQuestion();}
+function finishQuiz(){
+  if(quizState.iv)clearInterval(quizState.iv);
+  const qz=quizState,n=qz.qs.length;
+  const correct=qz.ans.filter((a,i)=>a!==null&&a===qz.qs[i].a).length;
+  const grade=Math.round(correct/n*20*10)/10;
+  const elapsed=Math.floor((Date.now()-qz.ts)/1000);
+  const trMap={};
+  qz.qs.forEach((q,i)=>{if(!trMap[q.t])trMap[q.t]={t:q.t,c:0,n:0};trMap[q.t].n++;if(qz.ans[i]===q.a)trMap[q.t].c++;});
+  const session={
+    id:Date.now(),userId:CU.id,timestamp:Date.now(),
+    date:new Date().toLocaleDateString('fr-FR'),
+    duration:fmtTime(elapsed),grade,count:n,mode:qz.mode,correct,
+    topicResults:Object.values(trMap),
+    topics:[...new Set(qz.qs.map(q=>q.t))],
+    lvl:document.getElementById('cfg-lvl').value
+  };
+  DB.sessions.push(session);
+  const xpG=correct*5+(grade>=10?50:0)+(grade>=16?100:0);
+  const uIdx=DB.users.findIndex(u=>u.id===CU.id);
+  if(uIdx>=0){DB.users[uIdx].xp=(DB.users[uIdx].xp||0)+xpG;CU.xp=(CU.xp||0)+xpG;}
+  saveDB(DB);quizState=null;
+  showResult(session,elapsed,xpG);
+}
+function showResult(s,elapsed,xpG){
+  goTo('result');
+  const g=s.grade,gc=gradeColor(g);
+  document.getElementById('rg').textContent=`${g}/20`;
+  document.getElementById('rg').style.color=gc;
+  document.getElementById('rm').textContent=mention(g);
+  document.getElementById('rd').textContent=`+${xpG} XP · ${s.correct}/${s.count} bonnes réponses`;
+  document.getElementById('rs-c').textContent=s.correct;
+  document.getElementById('rs-w').textContent=s.count-s.correct;
+  document.getElementById('rs-t').textContent=fmtTime(elapsed);
+  document.getElementById('rs-xp').textContent=`+${xpG}`;
+  document.getElementById('res-topics').innerHTML=s.topicResults.map(r=>{
+    const pct=Math.round(r.c/r.n*100),m=TOPICS[r.t]||{label:r.t,color:'#888'};
+    return`<div class="prog-row"><div class="prog-name">${m.label}</div><div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${m.color}"></div></div><div class="prog-pct">${r.c}/${r.n}</div></div>`;
+  }).join('');
+}
+function restartQuiz(){
+  goTo('quiz');renderQuizSetup();renderTopicChips();
+}
+
+// ══════════════════════════════════════════
+//  HISTORY
+// ══════════════════════════════════════════
+function renderHistory(){
+  const ss=[...mySessions()].reverse();
+  const el=document.getElementById('hist-tbl');
+  if(!ss.length){el.innerHTML='<div class="empty"><div class="empty-ico">📋</div><div class="empty-txt">Aucune session. Lancez votre premier quiz !</div></div>';return;}
+  el.innerHTML=`<table class="tbl"><thead><tr><th>#</th><th>Date</th><th>Mode</th><th>Niveau</th><th>Score</th><th>Note</th><th>Durée</th><th>Thèmes couverts</th></tr></thead><tbody>
+  ${ss.map((s,i)=>`<tr>
+    <td style="color:var(--text3);font-weight:600">${ss.length-i}</td>
+    <td>${s.date}</td>
+    <td>${s.mode==='exam'?'📝 Examen':'🏋️ Entraînement'}</td>
+    <td><span class="pill pill-gray">${{all:'Tous niveaux',easy:'Bachelor · Fond.',medium:'Intermédiaire',hard:'Master · Avancé'}[s.lvl]||'—'}</span></td>
+    <td style="font-weight:600">${s.correct}/${s.count} (${Math.round(s.correct/s.count*100)}%)</td>
+    <td>${gradePill(s.grade)}</td>
+    <td style="color:var(--text3)">${s.duration}</td>
+    <td style="font-size:11px;color:var(--text2)">${(s.topics||[]).map(t=>TOPICS[t]?.label||t).slice(0,3).join(', ')}${(s.topics||[]).length>3?'…':''}</td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+// ══════════════════════════════════════════
+//  ADMIN: USERS
+// ══════════════════════════════════════════
+function initPromoFilter(){
+  const sel=document.getElementById('filter-promo');if(!sel)return;
+  const promos=[...new Set(DB.users.map(u=>u.classe).filter(Boolean))];
+  const existing=new Set([...sel.options].map(o=>o.value));
+  promos.forEach(p=>{if(!existing.has(p)){const o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o);}});
+}
+function renderUsersTable(){
+  initPromoFilter();
+  const q=(document.getElementById('user-search')?.value||'').toLowerCase();
+  const fn=document.getElementById('filter-niveau')?.value||'';
+  const fp=document.getElementById('filter-promo')?.value||'';
+  let users=DB.users.filter(u=>{
+    if(q&&!(u.firstname+u.lastname+u.login+u.classe).toLowerCase().includes(q))return false;
+    if(fn&&u.niveau!==fn&&u.role!=='admin')return false;
+    if(fp&&u.classe!==fp)return false;
+    return true;
+  });
+  const el=document.getElementById('users-tbl');
+  if(!users.length){el.innerHTML='<div class="empty"><div class="empty-ico">👥</div><div class="empty-txt">Aucun étudiant trouvé.</div></div>';return;}
+  el.innerHTML=`<table class="tbl"><thead><tr><th>Étudiant</th><th>Login</th><th>Niveau</th><th>Classe / Promo</th><th>XP</th><th>Quiz</th><th>Moyenne</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  ${users.map(u=>{
+    const ss=DB.sessions.filter(s=>s.userId===u.id);
+    const grades=ss.map(s=>s.grade);
+    const avg=grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null;
+    const ini=((u.firstname||'?')[0]+(u.lastname||'?')[0]).toUpperCase();
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1a8a4a,#22c065);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0">${ini}</div>
+        <span style="font-weight:600">${u.firstname} ${u.lastname}</span>
+      </div></td>
+      <td style="color:var(--text2);font-family:var(--fm);font-size:12px">${u.login}</td>
+      <td>${niveauPill(u.role==='admin'?'admin':u.niveau||'bachelor')}</td>
+      <td style="font-size:12px">${u.classe||'—'}</td>
+      <td style="font-weight:700;color:var(--uahb)">${u.xp||0}</td>
+      <td style="font-weight:600">${ss.length}</td>
+      <td>${avg!==null?gradePill(avg):'<span style="color:var(--text3)">—</span>'}</td>
+      <td>${u.active!==false?'<span class="pill pill-green">Actif</span>':'<span class="pill pill-red">Inactif</span>'}</td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn btn-sm btn-secondary" onclick="openUserDetail('${u.id}')">👁</button>
+        <button class="btn btn-sm btn-secondary" onclick="openUserModal('${u.id}')">✏️</button>
+        ${u.id!=='admin'?`<button class="btn btn-sm ${u.active!==false?'btn-danger':'btn-success'}" onclick="toggleUser('${u.id}')">${u.active!==false?'Désactiver':'Activer'}</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+function openUserModal(id){
+  document.getElementById('modal-user-title').textContent=id?'Modifier l\'étudiant':'Nouvel étudiant';
+  document.getElementById('mu-id').value=id||'';
+  if(id){
+    const u=DB.users.find(u=>u.id===id);
+    document.getElementById('mu-firstname').value=u.firstname||'';
+    document.getElementById('mu-lastname').value=u.lastname||'';
+    document.getElementById('mu-login').value=u.login||'';
+    document.getElementById('mu-pass').value='';
+    document.getElementById('mu-class').value=u.classe||'';
+    document.getElementById('mu-niveau').value=u.niveau||'bachelor';
+    document.getElementById('mu-role').value=u.role||'student';
+  } else {
+    ['mu-firstname','mu-lastname','mu-login','mu-pass','mu-class'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('mu-niveau').value='bachelor';
+    document.getElementById('mu-role').value='student';
+  }
+  document.getElementById('modal-user').classList.add('open');
+}
+function saveUser(){
+  const id=document.getElementById('mu-id').value;
+  const fn=document.getElementById('mu-firstname').value.trim();
+  const ln=document.getElementById('mu-lastname').value.trim();
+  const login=document.getElementById('mu-login').value.trim();
+  const pass=document.getElementById('mu-pass').value;
+  const classe=document.getElementById('mu-class').value.trim();
+  const niveau=document.getElementById('mu-niveau').value;
+  const role=document.getElementById('mu-role').value;
+  if(!fn||!ln||!login){alert('Prénom, nom et identifiant sont obligatoires.');return;}
+  if(!id&&!pass){alert('Mot de passe obligatoire pour un nouvel utilisateur.');return;}
+  if(!id&&DB.users.find(u=>u.login===login)){alert('Cet identifiant existe déjà.');return;}
+  if(id){
+    const idx=DB.users.findIndex(u=>u.id===id);
+    if(idx>=0){DB.users[idx]={...DB.users[idx],firstname:fn,lastname:ln,login,classe,niveau,role};if(pass)DB.users[idx].password=pass;}
+  } else {
+    DB.users.push({id:'u'+Date.now(),login,password:pass,firstname:fn,lastname:ln,classe,niveau,role,xp:0,created:Date.now(),active:true});
+  }
+  saveDB(DB);closeModal('modal-user');renderUsersTable();
+}
+function toggleUser(id){
+  const idx=DB.users.findIndex(u=>u.id===id);
+  if(idx>=0){DB.users[idx].active=DB.users[idx].active===false;saveDB(DB);renderUsersTable();}
+}
+function openUserDetail(id){
+  const u=DB.users.find(u=>u.id===id);
+  const ss=DB.sessions.filter(s=>s.userId===id);
+  const grades=ss.map(s=>s.grade);
+  const avg=grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null;
+  const passRate=grades.length?Math.round(grades.filter(g=>g>=10).length/grades.length*100):null;
+  const ts2=topicStats(ss);
+  document.getElementById('md-title').textContent=`${u.firstname} ${u.lastname}`;
+  document.getElementById('md-content').innerHTML=`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap">
+      ${niveauPill(u.role==='admin'?'admin':u.niveau||'bachelor')}
+      <span style="font-size:12px;color:var(--text2)">${u.classe||''} · ${u.login}</span>
+    </div>
+    <div class="grid-3" style="margin-bottom:1rem">
+      <div class="rs-box"><div class="rs-val">${ss.length}</div><div class="rs-lbl">Quiz</div></div>
+      <div class="rs-box"><div class="rs-val" style="color:${avg!==null?gradeColor(avg):'var(--text2)'}">${avg!==null?avg+'/20':'—'}</div><div class="rs-lbl">Moyenne</div></div>
+      <div class="rs-box"><div class="rs-val" style="color:${passRate!==null?(passRate>=50?'var(--green)':'var(--red)'):'var(--text2)'}">${passRate!==null?passRate+'%':'—'}</div><div class="rs-lbl">Taux réussite</div></div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <div class="card-title">Progression par thème</div>
+      ${Object.entries(TOPICS).filter(([k])=>ts2[k]!==undefined).map(([k,v])=>`
+        <div class="prog-row"><div class="prog-name">${v.label}</div>
+        <div class="prog-bg"><div class="prog-fill" style="width:${ts2[k]}%;background:${v.color}"></div></div>
+        <div class="prog-pct">${ts2[k]}%</div></div>`).join('')||'<div class="empty-txt" style="color:var(--text3);font-size:13px">Aucune donnée par thème.</div>'}
+    </div>
+    <div class="card-title">Dernières sessions</div>
+    ${ss.slice(-5).reverse().map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span style="color:var(--text2)">${s.date}</span>
+      <span style="color:var(--text2)">${s.count} questions · ${s.mode==='exam'?'Examen':'Entraînement'}</span>
+      ${gradePill(s.grade)}
+    </div>`).join('')||'<div style="color:var(--text3);font-size:13px;padding-top:.5rem">Aucune session enregistrée.</div>'}`;
+  document.getElementById('modal-detail').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
+
+// ══════════════════════════════════════════
+//  ADMIN: PERF
+// ══════════════════════════════════════════
+function renderAdminPerf(){
+  const students=DB.users.filter(u=>u.role!=='admin');
+  const bachelors=students.filter(u=>u.niveau==='bachelor'||(u.niveau!=='master'));
+  const masters=students.filter(u=>u.niveau==='master');
+  const allSess=DB.sessions;
+  const allGrades=allSess.map(s=>s.grade);
+  const avgAll=allGrades.length?Math.round(allGrades.reduce((a,b)=>a+b,0)/allGrades.length*10)/10:null;
+  const passRate=allGrades.length?Math.round(allGrades.filter(g=>g>=10).length/allGrades.length*100):null;
+
+  document.getElementById('adm-stats').innerHTML=`
+    <div class="stat-card" style="--c:var(--uahb)"><div class="stat-ico">👥</div><div class="stat-val">${students.length}</div><div class="stat-lbl">Étudiants inscrits</div></div>
+    <div class="stat-card" style="--c:var(--amber)"><div class="stat-ico">🎯</div><div class="stat-val">${allSess.length}</div><div class="stat-lbl">Sessions totales</div></div>
+    <div class="stat-card" style="--c:var(--green)"><div class="stat-ico">📈</div><div class="stat-val">${avgAll!==null?avgAll+'/20':'—'}</div><div class="stat-lbl">Moyenne globale</div></div>
+    <div class="stat-card" style="--c:${(passRate||0)>=50?'var(--green)':'var(--red)'}"><div class="stat-ico">✅</div><div class="stat-val">${passRate!==null?passRate+'%':'—'}</div><div class="stat-lbl">Taux de réussite</div></div>`;
+
+  // Ranking
+  const rankData=students.map(u=>{
+    const ss=DB.sessions.filter(s=>s.userId===u.id);
+    const grades=ss.map(s=>s.grade);
+    return{u,avg:grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null,count:ss.length};
+  }).filter(r=>r.count>0).sort((a,b)=>(b.avg||0)-(a.avg||0));
+  const rl=document.getElementById('ranking-list');
+  if(!rankData.length)rl.innerHTML='<div class="empty"><div class="empty-ico">🏆</div><div class="empty-txt">Aucune donnée.</div></div>';
+  else rl.innerHTML=rankData.slice(0,10).map((r,i)=>{
+    const medals=['🥇','🥈','🥉'];
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="min-width:24px;text-align:center">${medals[i]||`<span style="color:var(--text3);font-size:12px">#${i+1}</span>`}</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600">${r.u.firstname} ${r.u.lastname}</div>
+        <div style="font-size:11px;color:var(--text3)">${niveauPill(r.u.niveau||'bachelor')} ${r.u.classe||''} · ${r.count} quiz</div>
+      </div>
+      <div style="font-family:var(--fh);font-size:15px;font-weight:800;color:${gradeColor(r.avg||0)}">${r.avg}/20</div>
+    </div>`;
+  }).join('');
+
+  // Topic success
+  const tSucc={},tTot={};
+  allSess.forEach(s=>(s.topicResults||[]).forEach(r=>{tSucc[r.t]=(tSucc[r.t]||0)+r.c;tTot[r.t]=(tTot[r.t]||0)+r.n;}));
+  const ts3=document.getElementById('topic-success');
+  const tEntries=Object.entries(tTot).sort((a,b)=>b[1]-a[1]);
+  ts3.innerHTML=tEntries.map(([k,tot])=>{
+    const pct=Math.round((tSucc[k]||0)/tot*100),m=TOPICS[k]||{label:k,color:'#888'};
+    const col=pct>=70?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+    return`<div class="prog-row"><div class="prog-name">${m.label}</div><div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div><div class="prog-pct">${pct}%</div></div>`;
+  }).join('');
+
+  // Bachelor stats
+  function miniStats(group, elId){
+    const el=document.getElementById(elId);
+    const rows=group.map(u=>{
+      const ss=DB.sessions.filter(s=>s.userId===u.id);
+      const grades=ss.map(s=>s.grade);
+      const avg=grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null;
+      const pass=grades.filter(g=>g>=10).length;
+      return{u,ss,avg,pass,total:ss.length};
+    });
+    if(!rows.length){el.innerHTML='<div class="empty-txt" style="color:var(--text3);font-size:13px;padding:1rem 0">Aucun étudiant dans ce groupe.</div>';return;}
+    el.innerHTML=`<table class="tbl"><thead><tr><th>Étudiant</th><th>Promo</th><th>Quiz</th><th>Moy.</th><th>Réussite</th></tr></thead><tbody>
+    ${rows.slice(0,8).map(d=>`<tr>
+      <td style="font-weight:600;font-size:12px">${d.u.firstname} ${d.u.lastname}</td>
+      <td style="font-size:11px;color:var(--text3)">${d.u.classe||'—'}</td>
+      <td>${d.total}</td>
+      <td>${d.avg!==null?gradePill(d.avg):'—'}</td>
+      <td>${d.total?`<span class="pill ${(d.pass/d.total)>=.5?'pill-green':'pill-red'}">${Math.round(d.pass/d.total*100)}%</span>`:'—'}</td>
+    </tr>`).join('')}</tbody></table>`;
+  }
+  miniStats(bachelors,'bachelor-stats');
+  miniStats(masters,'master-stats');
+
+  // Full table
+  const allStud=students.map(u=>{
+    const ss=DB.sessions.filter(s=>s.userId===u.id);
+    const grades=ss.map(s=>s.grade);
+    const avg3=grades.length?Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*10)/10:null;
+    const best2=grades.length?Math.max(...grades):null;
+    const pass2=grades.length?grades.filter(g=>g>=10).length:0;
+    return{u,ss,avg:avg3,best:best2,pass:pass2,total:ss.length};
+  });
+  document.getElementById('student-stats-tbl').innerHTML=`<table class="tbl"><thead><tr><th>Étudiant</th><th>Niveau</th><th>Classe</th><th>Quiz</th><th>✓ Réussis</th><th>✗ Échoués</th><th>Taux</th><th>Moyenne</th><th>Meilleur</th><th>Détail</th></tr></thead><tbody>
+  ${allStud.map(d=>{
+    const pr=d.total?Math.round(d.pass/d.total*100):null;
+    return`<tr>
+      <td style="font-weight:600">${d.u.firstname} ${d.u.lastname}</td>
+      <td>${niveauPill(d.u.niveau||'bachelor')}</td>
+      <td style="font-size:12px;color:var(--text2)">${d.u.classe||'—'}</td>
+      <td style="font-weight:600">${d.total}</td>
+      <td style="color:var(--green);font-weight:600">${d.pass}</td>
+      <td style="color:var(--red);font-weight:600">${d.total-d.pass}</td>
+      <td>${pr!==null?`<span class="pill ${pr>=50?'pill-green':'pill-red'}">${pr}%</span>`:'—'}</td>
+      <td>${d.avg!==null?gradePill(d.avg):'—'}</td>
+      <td>${d.best!==null?gradePill(d.best):'—'}</td>
+      <td><button class="btn btn-sm btn-secondary" onclick="openUserDetail('${d.u.id}')">👁 Voir</button></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+// ══════════════════════════════════════════
+//  ADMIN: SESSIONS
+// ══════════════════════════════════════════
+function initSessionFilters(){
+  const sel=document.getElementById('sess-filter-topic');if(!sel)return;
+  const existing=new Set([...sel.options].map(o=>o.value));
+  Object.entries(TOPICS).forEach(([k,v])=>{if(!existing.has(k)){const o=document.createElement('option');o.value=k;o.textContent=v.label;sel.appendChild(o);}});
+}
+function renderAllSessions(){
+  initSessionFilters();
+  const q=(document.getElementById('sess-search')?.value||'').toLowerCase();
+  const fNiv=document.getElementById('sess-filter-niveau')?.value||'';
+  const fStatus=document.getElementById('sess-filter-status')?.value||'';
+  const fTopic=document.getElementById('sess-filter-topic')?.value||'';
+  let sessions=[...DB.sessions].reverse().map(s=>({...s,user:DB.users.find(u=>u.id===s.userId)}));
+  if(q)sessions=sessions.filter(s=>s.user&&(s.user.firstname+s.user.lastname+s.user.login).toLowerCase().includes(q));
+  if(fNiv)sessions=sessions.filter(s=>s.user&&(s.user.niveau||'bachelor')===fNiv);
+  if(fStatus==='pass')sessions=sessions.filter(s=>s.grade>=10);
+  if(fStatus==='fail')sessions=sessions.filter(s=>s.grade<10);
+  if(fTopic)sessions=sessions.filter(s=>(s.topics||[]).includes(fTopic));
+  const el=document.getElementById('all-sessions-tbl');
+  if(!sessions.length){el.innerHTML='<div class="empty"><div class="empty-ico">🗃️</div><div class="empty-txt">Aucune session trouvée.</div></div>';return;}
+  el.innerHTML=`<table class="tbl"><thead><tr><th>Étudiant</th><th>Niveau</th><th>Classe</th><th>Date</th><th>Mode</th><th>Score</th><th>Note</th><th>Statut</th><th>Durée</th><th>Thèmes</th></tr></thead><tbody>
+  ${sessions.slice(0,200).map(s=>{
+    const u=s.user||{firstname:'?',lastname:'?',classe:'?',niveau:'bachelor'};
+    const passed=s.grade>=10;
+    return`<tr>
+      <td style="font-weight:600">${u.firstname} ${u.lastname}</td>
+      <td>${niveauPill(u.niveau||'bachelor')}</td>
+      <td style="font-size:12px;color:var(--text2)">${u.classe||'—'}</td>
+      <td style="color:var(--text2)">${s.date}</td>
+      <td>${s.mode==='exam'?'📝 Examen':'🏋️ Entraînement'}</td>
+      <td style="font-weight:600">${s.correct}/${s.count}</td>
+      <td>${gradePill(s.grade)}</td>
+      <td><span class="pill ${passed?'pill-green':'pill-red'}">${passed?'✓ Réussi':'✗ Échoué'}</span></td>
+      <td style="color:var(--text3)">${s.duration}</td>
+      <td style="font-size:11px;color:var(--text2)">${(s.topics||[]).map(t=>TOPICS[t]?.label||t).slice(0,3).join(', ')}${(s.topics||[]).length>3?'…':''}</td>
+    </tr>`;
+  }).join('')}</tbody></table>
+  ${sessions.length>200?`<div style="text-align:center;padding:.75rem;font-size:12px;color:var(--text3)">Affichage limité à 200 résultats.</div>`:''}`;
+}
+
+window.addEventListener('load',()=>{renderTopicChips();});
+</script>
+</body>
+</html>
